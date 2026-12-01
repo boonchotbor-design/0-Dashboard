@@ -280,10 +280,10 @@
   <header class="top-header">
     <div class="title-group">
       <h1>
-        <span>🏛️ 1. สรุปความคืบหน้าประจำสัปดาห์ที่ 48 / 2026</span>
-        <span class="badge-week">WK48 · 2026</span>
+        <span id="execMainTitle">🏛️ 1. สรุปความคืบหน้าประจำสัปดาห์ที่ 48 / 2026</span>
+        <span class="badge-week" id="execWeekBadge">WK48 · 2026</span>
       </h1>
-      <p>Strategic Executive Performance Report | โครงการ HAE &amp; TME Telecom Rollout</p>
+      <p>Strategic Executive Performance Report | โครงการ HAE &amp; TME Telecom Rollout <span id="execSyncBadge" style="display:none;margin-left:8px;background:rgba(16,185,129,0.22);color:#6ee7b7;padding:2px 8px;border-radius:10px;font-size:0.7rem;font-weight:600;">🔄 Synced from Summary</span></p>
     </div>
     <div class="header-actions">
       <a href="summary.html" class="btn btn-outline">📂 Full Dashboard</a>
@@ -296,28 +296,28 @@
   <section class="kpi-ribbon">
     <div class="kpi-card green">
       <div class="kpi-label">Completed Sites</div>
-      <div class="kpi-val">394 <span style="font-size:0.85rem;font-weight:600;color:#10b981;">(75.0%)</span></div>
-      <div class="kpi-sub">HAE 294 · TME 100 ไซต์</div>
+      <div class="kpi-val" id="execKpiCompleted">394 <span style="font-size:0.85rem;font-weight:600;color:#10b981;">(75.0%)</span></div>
+      <div class="kpi-sub" id="execKpiCompletedSub">HAE 294 · TME 100 ไซต์</div>
     </div>
     <div class="kpi-card blue">
       <div class="kpi-label">On Process Sites</div>
-      <div class="kpi-val">131 <span style="font-size:0.85rem;font-weight:600;color:#3b82f6;">(25.0%)</span></div>
-      <div class="kpi-sub">HAE On-Process ทั้งหมด</div>
+      <div class="kpi-val" id="execKpiOnProcess">131 <span style="font-size:0.85rem;font-weight:600;color:#3b82f6;">(25.0%)</span></div>
+      <div class="kpi-sub" id="execKpiOnProcessSub">HAE On-Process ทั้งหมด</div>
     </div>
     <div class="kpi-card">
       <div class="kpi-label">Estimate Final Income</div>
-      <div class="kpi-val">8,449,261 ฿</div>
-      <div class="kpi-sub">Completed Income 6.74M ฿</div>
+      <div class="kpi-val" id="execKpiIncome">8,449,261 ฿</div>
+      <div class="kpi-sub" id="execKpiIncomeSub">Completed Income 6.74M ฿</div>
     </div>
     <div class="kpi-card amber">
       <div class="kpi-label">Backlog คงค้าง</div>
-      <div class="kpi-val">2,173,929 ฿</div>
-      <div class="kpi-sub up">▼ ลดลง -266,736 ฿ (-10.9%)</div>
+      <div class="kpi-val" id="execKpiBacklog">2,173,929 ฿</div>
+      <div class="kpi-sub up" id="execKpiBacklogSub">▼ ลดลง -266,736 ฿ (-10.9%)</div>
     </div>
     <div class="kpi-card red">
       <div class="kpi-label">AC#2 Critical Aging</div>
-      <div class="kpi-val">39.38d <span style="font-size:0.78rem;color:#ef4444;font-weight:600;">Max 254d</span></div>
-      <div class="kpi-sub down">⚠️ ค้างเกิน 100 วัน 4 ไซต์</div>
+      <div class="kpi-val" id="execKpiAc2Aging">39.38d <span style="font-size:0.78rem;color:#ef4444;font-weight:600;">Max 254d</span></div>
+      <div class="kpi-sub down" id="execKpiAc2Sub">⚠️ ค้างเกิน 100 วัน 4 ไซต์</div>
     </div>
   </section>
 
@@ -337,7 +337,7 @@
     <!-- 2. Site Completion Donut (2.1 Completed, 2.2 On Process, 2.3 Cancel) -->
     <div class="exec-card">
       <div class="card-head">
-        <h2>🥧 2. Site Completion (525 ไซต์)</h2>
+        <h2 id="execSiteTitle">🥧 2. Site Completion (525 ไซต์)</h2>
         <div class="subtitle">2.1 Completed | 2.2 On Process | 2.3 Cancel</div>
       </div>
       <div class="donut-layout">
@@ -349,28 +349,28 @@
             <span class="legend-square" style="background:#10b981"></span>
             <div class="legend-text">
               <strong>2.1 Completed</strong>
-              <span>394 ไซต์ (75.0%)</span>
+              <span id="execLegCompleted">394 ไซต์ (75.0%)</span>
             </div>
           </div>
           <div class="legend-item">
             <span class="legend-square" style="background:#3b82f6"></span>
             <div class="legend-text">
               <strong>2.2 On Process</strong>
-              <span>131 ไซต์ (25.0%)</span>
+              <span id="execLegOnProcess">131 ไซต์ (25.0%)</span>
             </div>
           </div>
           <div class="legend-item">
             <span class="legend-square" style="background:#94a3b8"></span>
             <div class="legend-text">
               <strong>2.3 Cancel</strong>
-              <span>0 ไซต์ (0.0%)</span>
+              <span id="execLegCancel">0 ไซต์ (0.0%)</span>
             </div>
           </div>
           <div class="legend-item" style="border-top:1px dashed #e2e8f0;padding-top:6px;margin-top:2px;">
             <span class="legend-square" style="background:#f59e0b"></span>
             <div class="legend-text">
-              <strong>TME Completed 100%</strong>
-              <span>100 ไซต์ (ปิดครบ 🎉)</span>
+              <strong>TME Completed</strong>
+              <span id="execLegTme">100 ไซต์ (ปิดครบ 🎉)</span>
             </div>
           </div>
         </div>
@@ -387,23 +387,23 @@
     <div class="grid-4" style="margin-bottom:0;">
       <div class="mini-card" style="border-left:4px solid #10b981;">
         <div class="mini-card-title">3.1 AC1 % เก็บได้ (Done)</div>
-        <div style="font-size:1.15rem;font-weight:800;color:#10b981;margin:4px 0;">82.18%</div>
-        <div style="font-size:0.72rem;color:#64748b;">4,860,496 ฿ จาก 5,914,483 ฿</div>
+        <div style="font-size:1.15rem;font-weight:800;color:#10b981;margin:4px 0;" id="execAc1Pct">82.18%</div>
+        <div style="font-size:0.72rem;color:#64748b;" id="execAc1AmtSub">4,860,496 ฿ จาก 5,914,483 ฿</div>
       </div>
       <div class="mini-card" style="border-left:4px solid #f59e0b;">
         <div class="mini-card-title">3.2 AC2 % เก็บได้ (Done)</div>
-        <div style="font-size:1.15rem;font-weight:800;color:#f59e0b;margin:4px 0;">50.30%</div>
-        <div style="font-size:0.72rem;color:#64748b;">1,274,901 ฿ จาก 2,534,778 ฿</div>
+        <div style="font-size:1.15rem;font-weight:800;color:#f59e0b;margin:4px 0;" id="execAc2Pct">50.30%</div>
+        <div style="font-size:0.72rem;color:#64748b;" id="execAc2AmtSub">1,274,901 ฿ จาก 2,534,778 ฿</div>
       </div>
       <div class="mini-card" style="border-left:4px solid #3b82f6;">
         <div class="mini-card-title">3.3 AC1 Avg Aging</div>
-        <div style="font-size:1.15rem;font-weight:800;color:#0f2d59;margin:4px 0;">11.32 วัน</div>
-        <div style="font-size:0.72rem;color:#64748b;">Min 1.0d · Max 116.0d</div>
+        <div style="font-size:1.15rem;font-weight:800;color:#0f2d59;margin:4px 0;" id="execAc1Aging">11.32 วัน</div>
+        <div style="font-size:0.72rem;color:#64748b;" id="execAc1MinMax">Min 1.0d · Max 116.0d</div>
       </div>
       <div class="mini-card" style="border-left:4px solid #ef4444;">
         <div class="mini-card-title">3.4 AC2 Avg Aging</div>
-        <div style="font-size:1.15rem;font-weight:800;color:#ef4444;margin:4px 0;">39.38 วัน</div>
-        <div style="font-size:0.72rem;color:#ef4444;font-weight:600;">Min 11.0d · 🚨 Max 254.0d</div>
+        <div style="font-size:1.15rem;font-weight:800;color:#ef4444;margin:4px 0;" id="execAc2Aging">39.38 วัน</div>
+        <div style="font-size:0.72rem;color:#ef4444;font-weight:600;" id="execAc2MinMax">Min 11.0d · 🚨 Max 254.0d</div>
       </div>
     </div>
   </div>
@@ -418,48 +418,48 @@
       <!-- Actual Acceptance -->
       <div class="mini-card">
         <div class="mini-card-title">💰 Actual Acceptance</div>
-        <div class="metric-row"><span class="metric-label">WK44</span><span class="metric-val green">430,586 ฿</span></div>
-        <div class="metric-row"><span class="metric-label">WK45</span><span class="metric-val">-</span></div>
-        <div class="metric-row"><span class="metric-label">WK46</span><span class="metric-val green">255,481 ฿</span></div>
-        <div class="metric-row"><span class="metric-label">WK47</span><span class="metric-val green">33,054 ฿</span></div>
-        <div class="metric-row"><span class="metric-label">WK48</span><span class="metric-val">-</span></div>
+        <div class="metric-row"><span class="metric-label" id="execLblActWk1">WK44</span><span class="metric-val green" id="execDtlActWk1">430,586 ฿</span></div>
+        <div class="metric-row"><span class="metric-label" id="execLblActWk2">WK45</span><span class="metric-val" id="execDtlActWk2">-</span></div>
+        <div class="metric-row"><span class="metric-label" id="execLblActWk3">WK46</span><span class="metric-val green" id="execDtlActWk3">255,481 ฿</span></div>
+        <div class="metric-row"><span class="metric-label" id="execLblActWk4">WK47</span><span class="metric-val green" id="execDtlActWk4">33,054 ฿</span></div>
+        <div class="metric-row"><span class="metric-label" id="execLblActWk5">WK48</span><span class="metric-val" id="execDtlActWk5">-</span></div>
         <div class="metric-row" style="border-top:1px solid #cbd5e1;margin-top:4px;padding-top:6px;">
           <span class="metric-label" style="font-weight:700;color:#0f2d59;">5-Week Total</span>
-          <span class="metric-val green" style="font-size:0.9rem;">719,121 ฿</span>
+          <span class="metric-val green" style="font-size:0.9rem;" id="execDtlActTotal">719,121 ฿</span>
         </div>
       </div>
 
       <!-- Actual Acceptance TOTAL -->
       <div class="mini-card">
         <div class="mini-card-title">📈 Actual Acceptance TOTAL</div>
-        <div class="metric-row"><span class="metric-label">HUAWEI (JAN-OCT)</span><span class="metric-val green">7,327,394 ฿</span></div>
-        <div class="metric-row"><span class="metric-label">TRUE-TUC (JAN-OCT)</span><span class="metric-val green">6,982,082 ฿</span></div>
+        <div class="metric-row"><span class="metric-label">HUAWEI (JAN-OCT)</span><span class="metric-val green" id="execDtlActHuawei">7,327,394 ฿</span></div>
+        <div class="metric-row"><span class="metric-label">TRUE-TUC (JAN-OCT)</span><span class="metric-val green" id="execDtlActTrueTuc">6,982,082 ฿</span></div>
         <div style="font-size:0.68rem;font-weight:700;color:#64748b;margin:8px 0 4px;text-transform:uppercase;">Slide 21 — Target Nov</div>
-        <div class="metric-row"><span class="metric-label">Target Plan NOV</span><span class="metric-val amber">1,191,979 ฿</span></div>
-        <div class="metric-row"><span class="metric-label">Actual NOV</span><span class="metric-val green">719,121 ฿</span></div>
+        <div class="metric-row"><span class="metric-label">Target Plan NOV</span><span class="metric-val amber" id="execDtlTargetNov">1,191,979 ฿</span></div>
+        <div class="metric-row"><span class="metric-label">Actual NOV</span><span class="metric-val green" id="execDtlActNov">719,121 ฿</span></div>
       </div>
 
       <!-- Plan: Acceptance AC#1 (WK47 & WK48) -->
       <div class="mini-card">
         <div class="mini-card-title">📋 Plan: Acceptance AC#1</div>
-        <div class="metric-row"><span class="metric-label">WK47 Plan</span><span class="metric-val amber">185,456 ฿</span></div>
-        <div class="metric-row"><span class="metric-label">WK48 Plan (2023-25)</span><span class="metric-val">0 ฿</span></div>
-        <div class="metric-row"><span class="metric-label">WK48 Plan (2026)</span><span class="metric-val amber">357,714 ฿</span></div>
+        <div class="metric-row"><span class="metric-label" id="execLblAc1Prev">WK47 Plan</span><span class="metric-val amber" id="execDtlAc1Prev">185,456 ฿</span></div>
+        <div class="metric-row"><span class="metric-label" id="execLblAc12325">WK48 Plan (2023-25)</span><span class="metric-val" id="execDtlAc12325">0 ฿</span></div>
+        <div class="metric-row"><span class="metric-label" id="execLblAc12026">WK48 Plan (2026)</span><span class="metric-val amber" id="execDtlAc12026">357,714 ฿</span></div>
         <div class="metric-row" style="border-top:1px solid #cbd5e1;margin-top:14px;padding-top:8px;">
-          <span class="metric-label" style="font-weight:700;color:#b45309;">WK48 TOTAL</span>
-          <span class="metric-val amber" style="font-size:0.9rem;">357,714 ฿</span>
+          <span class="metric-label" style="font-weight:700;color:#b45309;" id="execLblAc1Total">WK48 TOTAL</span>
+          <span class="metric-val amber" style="font-size:0.9rem;" id="execDtlAc1Total">357,714 ฿</span>
         </div>
       </div>
 
       <!-- Plan: Acceptance AC#2 (WK47 & WK48) -->
       <div class="mini-card">
         <div class="mini-card-title">🚀 Plan: Acceptance AC#2</div>
-        <div class="metric-row"><span class="metric-label">WK47 Plan</span><span class="metric-val">0 ฿</span></div>
-        <div class="metric-row"><span class="metric-label">WK48 Plan (2023-25)</span><span class="metric-val">0 ฿</span></div>
-        <div class="metric-row"><span class="metric-label">WK48 Plan (2026)</span><span class="metric-val" style="color:#2563eb;">56,571 ฿</span></div>
+        <div class="metric-row"><span class="metric-label" id="execLblAc2Prev">WK47 Plan</span><span class="metric-val" id="execDtlAc2Prev">0 ฿</span></div>
+        <div class="metric-row"><span class="metric-label" id="execLblAc22325">WK48 Plan (2023-25)</span><span class="metric-val" id="execDtlAc22325">0 ฿</span></div>
+        <div class="metric-row"><span class="metric-label" id="execLblAc22026">WK48 Plan (2026)</span><span class="metric-val" style="color:#2563eb;" id="execDtlAc22026">56,571 ฿</span></div>
         <div class="metric-row" style="border-top:1px solid #cbd5e1;margin-top:14px;padding-top:8px;">
-          <span class="metric-label" style="font-weight:700;color:#1d4ed8;">WK48 TOTAL</span>
-          <span class="metric-val" style="color:#2563eb;font-size:0.9rem;">56,571 ฿</span>
+          <span class="metric-label" style="font-weight:700;color:#1d4ed8;" id="execLblAc2Total">WK48 TOTAL</span>
+          <span class="metric-val" style="color:#2563eb;font-size:0.9rem;" id="execDtlAc2Total">56,571 ฿</span>
         </div>
       </div>
     </div>
@@ -474,23 +474,23 @@
     <div class="grid-4" style="margin-bottom:0;">
       <div class="mini-card" style="border-left:4px solid #0f2d59;">
         <div class="mini-card-title">5.1 Estimate Final Income</div>
-        <div style="font-size:1.15rem;font-weight:800;color:#0f2d59;margin:4px 0;">8,449,261.40 ฿</div>
-        <div style="font-size:0.72rem;color:#64748b;">Completed Income 6.74M ฿</div>
+        <div style="font-size:1.15rem;font-weight:800;color:#0f2d59;margin:4px 0;" id="execFinIncome">8,449,261.40 ฿</div>
+        <div style="font-size:0.72rem;color:#64748b;" id="execFinIncomeSub">Completed Income 6.74M ฿</div>
       </div>
       <div class="mini-card" style="border-left:4px solid #10b981;">
         <div class="mini-card-title">5.2 AR (Commerce)</div>
-        <div style="font-size:1.15rem;font-weight:800;color:#10b981;margin:4px 0;">5,408,323.50 ฿</div>
+        <div style="font-size:1.15rem;font-weight:800;color:#10b981;margin:4px 0;" id="execFinAR">5,408,323.50 ฿</div>
         <div style="font-size:0.72rem;color:#64748b;">ยอดรอเรียกเก็บเงิน</div>
       </div>
       <div class="mini-card" style="border-left:4px solid #f59e0b;">
         <div class="mini-card-title">5.3 AP (Payment)</div>
-        <div style="font-size:1.15rem;font-weight:800;color:#f59e0b;margin:4px 0;">1,401,872.70 ฿</div>
+        <div style="font-size:1.15rem;font-weight:800;color:#f59e0b;margin:4px 0;" id="execFinAP">1,401,872.70 ฿</div>
         <div style="font-size:0.72rem;color:#64748b;">ยอดรอจ่ายซับคอน</div>
       </div>
       <div class="mini-card" style="border-left:4px solid #ef4444;">
         <div class="mini-card-title">5.4 Unfulfilled Revenue (Remain)</div>
-        <div style="font-size:1.15rem;font-weight:800;color:#ef4444;margin:4px 0;">1,999,526.00 ฿</div>
-        <div style="font-size:0.72rem;color:#ef4444;">จาก Remaining Backlog 2.17M ฿</div>
+        <div style="font-size:1.15rem;font-weight:800;color:#ef4444;margin:4px 0;" id="execFinRemain">1,999,526.00 ฿</div>
+        <div style="font-size:0.72rem;color:#ef4444;" id="execFinRemainSub">จาก Remaining Backlog 2.17M ฿</div>
       </div>
     </div>
   </div>
@@ -504,23 +504,23 @@
     <div class="grid-4" style="margin-bottom:0;">
       <div style="background:#f8fafc;padding:12px;border-radius:8px;border-left:4px solid #1e60c6;">
         <div style="font-size:0.75rem;color:#64748b;font-weight:600;">6.1 HAE-MBB</div>
-        <div style="font-size:1.15rem;font-weight:800;color:#0f2d59;margin:4px 0;">6,022,433 ฿</div>
-        <div style="font-size:0.72rem;color:#10b981;font-weight:600;">294 sites (เสร็จสิ้นแล้ว)</div>
+        <div style="font-size:1.15rem;font-weight:800;color:#0f2d59;margin:4px 0;" id="execPortHaeMbbAmt">6,022,433 ฿</div>
+        <div style="font-size:0.72rem;color:#10b981;font-weight:600;" id="execPortHaeMbbSites">294 sites (เสร็จสิ้นแล้ว)</div>
       </div>
       <div style="background:#f8fafc;padding:12px;border-radius:8px;border-left:4px solid #f59e0b;">
         <div style="font-size:0.75rem;color:#64748b;font-weight:600;">6.2 TME-MBB</div>
-        <div style="font-size:1.15rem;font-weight:800;color:#0f2d59;margin:4px 0;">481,705 ฿</div>
-        <div style="font-size:0.72rem;color:#10b981;font-weight:600;">21 sites (เสร็จสมบูรณ์)</div>
+        <div style="font-size:1.15rem;font-weight:800;color:#0f2d59;margin:4px 0;" id="execPortTmeMbbAmt">481,705 ฿</div>
+        <div style="font-size:0.72rem;color:#10b981;font-weight:600;" id="execPortTmeMbbSites">21 sites (เสร็จสมบูรณ์)</div>
       </div>
       <div style="background:#f8fafc;padding:12px;border-radius:8px;border-left:4px solid #10b981;">
         <div style="font-size:0.75rem;color:#64748b;font-weight:600;">6.3 TME-IPRAN</div>
-        <div style="font-size:1.15rem;font-weight:800;color:#0f2d59;margin:4px 0;">225,486 ฿</div>
-        <div style="font-size:0.72rem;color:#10b981;font-weight:600;">77 sites (เสร็จสมบูรณ์)</div>
+        <div style="font-size:1.15rem;font-weight:800;color:#0f2d59;margin:4px 0;" id="execPortTmeIpranAmt">225,486 ฿</div>
+        <div style="font-size:0.72rem;color:#10b981;font-weight:600;" id="execPortTmeIpranSites">77 sites (เสร็จสมบูรณ์)</div>
       </div>
       <div style="background:#f8fafc;padding:12px;border-radius:8px;border-left:4px solid #8b5cf6;">
         <div style="font-size:0.75rem;color:#64748b;font-weight:600;">6.4 TME-BATTERY</div>
-        <div style="font-size:1.15rem;font-weight:800;color:#0f2d59;margin:4px 0;">10,214 ฿</div>
-        <div style="font-size:0.72rem;color:#10b981;font-weight:600;">2 sites (เสร็จสมบูรณ์)</div>
+        <div style="font-size:1.15rem;font-weight:800;color:#0f2d59;margin:4px 0;" id="execPortTmeBattAmt">10,214 ฿</div>
+        <div style="font-size:0.72rem;color:#10b981;font-weight:600;" id="execPortTmeBattSites">2 sites (เสร็จสมบูรณ์)</div>
       </div>
     </div>
   </div>
@@ -542,16 +542,16 @@
             <th>สถานะความเร็ว</th>
           </tr>
         </thead>
-        <tbody>
+        <tbody id="execMilestoneBody">
           <tr>
             <td><strong>HAE Milestone</strong></td>
-            <td><span class="tag-status tag-green">4.00 วัน</span></td>
+            <td><span class="tag-status tag-green" id="execHaeM1Val">4.00 วัน</span></td>
             <td><span class="tag-status tag-blue">7.60 วัน</span></td>
             <td>หน้างานคล่องตัวสูง</td>
           </tr>
           <tr>
             <td><strong>TME Milestone</strong></td>
-            <td><span class="tag-status tag-green">5.14 วัน</span></td>
+            <td><span class="tag-status tag-green" id="execTmeM1Val">5.14 วัน</span></td>
             <td><span class="tag-status tag-blue">7.60 วัน</span></td>
             <td>หน้างานทำได้ตามเกณฑ์</td>
           </tr>
@@ -587,34 +587,34 @@
             <th>Status</th>
           </tr>
         </thead>
-        <tbody>
+        <tbody id="execDocOwnerBody">
           <tr>
             <td><strong>น.ส. หทัยรัตน์ สิงห์แก้ว</strong></td>
-            <td>200</td>
-            <td>2,917,143 ฿ (13.2d)</td>
-            <td>723,263 ฿ (31.9d)</td>
-            <td><span class="tag-status tag-green">Good Flow</span></td>
+            <td id="execDocHathairatSites">200</td>
+            <td id="execDocHathairatAc1">2,917,143 ฿ (13.2d)</td>
+            <td id="execDocHathairatAc2">723,263 ฿ (31.9d)</td>
+            <td id="execDocHathairatStatus"><span class="tag-status tag-green">Good Flow</span></td>
           </tr>
           <tr>
             <td><strong>Apichart Kampuang</strong></td>
-            <td>62</td>
-            <td>907,107 ฿ (13.6d)</td>
-            <td>258,602 ฿ (29.9d)</td>
-            <td><span class="tag-status tag-green">Good Flow</span></td>
+            <td id="execDocApichartSites">62</td>
+            <td id="execDocApichartAc1">907,107 ฿ (13.6d)</td>
+            <td id="execDocApichartAc2">258,602 ฿ (29.9d)</td>
+            <td id="execDocApichartStatus"><span class="tag-status tag-green">Good Flow</span></td>
           </tr>
           <tr>
             <td><strong>Sermsiri Bampentam</strong></td>
-            <td>38</td>
-            <td>73,384 ฿ (17.0d)</td>
-            <td>14,067 ฿ (146.2d)</td>
-            <td><span class="tag-status tag-red">🚨 Critical AC2</span></td>
+            <td id="execDocSermsiriSites">38</td>
+            <td id="execDocSermsiriAc1">73,384 ฿ (17.0d)</td>
+            <td id="execDocSermsiriAc2">14,067 ฿ (146.2d)</td>
+            <td id="execDocSermsiriStatus"><span class="tag-status tag-red">🚨 Critical AC2</span></td>
           </tr>
           <tr>
             <td><strong>Adisak Chanmao</strong></td>
-            <td>3</td>
-            <td>33,181 ฿ (31.0d)</td>
-            <td>6,850 ฿ (92.7d)</td>
-            <td><span class="tag-status tag-amber">⚠️ High Aging</span></td>
+            <td id="execDocAdisakSites">3</td>
+            <td id="execDocAdisakAc1">33,181 ฿ (31.0d)</td>
+            <td id="execDocAdisakAc2">6,850 ฿ (92.7d)</td>
+            <td id="execDocAdisakStatus"><span class="tag-status tag-amber">⚠️ High Aging</span></td>
           </tr>
         </tbody>
       </table>
@@ -639,7 +639,7 @@
           <th>Performance</th>
         </tr>
       </thead>
-      <tbody>
+      <tbody id="execPeOwnerBody">
         <tr>
           <td><strong>Adisak Chanmao (HAE-MBB)</strong></td>
           <td>201 ไซต์</td>
@@ -737,17 +737,17 @@
         <tbody>
           <tr>
             <td><strong>Smart QC</strong></td>
-            <td><span class="tag-status tag-green">202 ไซต์ (67.1%)</span></td>
-            <td>93 ไซต์</td>
-            <td>6 ไซต์</td>
-            <td>0 ไซต์</td>
+            <td><span class="tag-status tag-green" id="execAisQcDone">202 ไซต์ (67.1%)</span></td>
+            <td id="execAisQcLate">93 ไซต์</td>
+            <td id="execAisQcPend">6 ไซต์</td>
+            <td id="execAisQcOver">0 ไซต์</td>
           </tr>
           <tr>
             <td><strong>PAT Subcon</strong></td>
-            <td><span class="tag-status tag-green">217 ไซต์ (73.6%)</span></td>
-            <td>75 ไซต์</td>
-            <td>3 ไซต์</td>
-            <td>0 ไซต์</td>
+            <td><span class="tag-status tag-green" id="execAisPatDone">217 ไซต์ (73.6%)</span></td>
+            <td id="execAisPatLate">75 ไซต์</td>
+            <td id="execAisPatPend">3 ไซต์</td>
+            <td id="execAisPatOver">0 ไซต์</td>
           </tr>
         </tbody>
       </table>
@@ -756,8 +756,8 @@
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;">
         <!-- Action Required -->
         <div style="background:#f8fafc;padding:10px;border-radius:6px;border:1px solid #e2e8f0;">
-          <div style="font-size:0.73rem;font-weight:700;color:#2563eb;margin-bottom:4px;">⚡ Action Required: SMART QC (6 ไซต์)</div>
-          <div style="font-size:0.7rem;color:#475569;line-height:1.5;">
+          <div style="font-size:0.73rem;font-weight:700;color:#2563eb;margin-bottom:4px;" id="execAisQcTitle">⚡ Action Required: SMART QC (6 ไซต์)</div>
+          <div style="font-size:0.7rem;color:#475569;line-height:1.5;" id="execAisQcList">
             • BPMJM_2026 (1d)<br>
             • BYKKM_2026 (0d)<br>
             • SECOM_2026 (1d)<br>
@@ -765,8 +765,8 @@
             • SSGKM_2026 (0d)<br>
             • BUCLM_2026 (0d)
           </div>
-          <div style="font-size:0.73rem;font-weight:700;color:#2563eb;margin:8px 0 4px;">⚡ Action: PAT SUBCON (3 ไซต์)</div>
-          <div style="font-size:0.7rem;color:#475569;line-height:1.5;">
+          <div style="font-size:0.73rem;font-weight:700;color:#2563eb;margin:8px 0 4px;" id="execAisPatTitle">⚡ Action: PAT SUBCON (3 ไซต์)</div>
+          <div style="font-size:0.7rem;color:#475569;line-height:1.5;" id="execAisPatList">
             • WLGTM_2025 (1d) – คุณหทัยรัตน์<br>
             • BHMFM_2026 (0d) – คุณหทัยรัตน์<br>
             • KSOHM_2026 (0d) – คุณหทัยรัตน์
@@ -776,11 +776,11 @@
         <!-- Rework Required -->
         <div style="background:#fef2f2;padding:10px;border-radius:6px;border:1px solid #fecaca;">
           <div style="font-size:0.73rem;font-weight:700;color:#dc2626;margin-bottom:6px;">⚠️ Rework Required: PAT NOT PASS</div>
-          <div style="font-size:0.72rem;color:#991b1b;line-height:1.6;font-weight:600;">
+          <div style="font-size:0.72rem;color:#991b1b;line-height:1.6;font-weight:600;" id="execAisReworkList">
             • MYGMM_2026 Capacity Expansion Ph2_EXP_ER<br>
             <span style="font-weight:400;color:#7f1d1d;">Aging: 5 วัน · ผู้รับผิดชอบ: น.ส. หทัยรัตน์ สิงห์แก้ว</span>
           </div>
-          <div style="margin-top:10px;font-size:0.68rem;color:#64748b;font-style:italic;">
+          <div style="margin-top:10px;font-size:0.68rem;color:#64748b;font-style:italic;" id="execAisSourceNote">
             *อัปเดตตรงตามชีต "Part 7 - SLA On-Process AIS" ใน Excel WK48 ล่าสุด
           </div>
         </div>
@@ -806,22 +806,22 @@
         <tbody>
           <tr>
             <td><strong>Smart QC</strong></td>
-            <td><span class="tag-status tag-amber">11 ไซต์ (50.0%)</span></td>
-            <td>11 ไซต์</td>
-            <td>0 ไซต์</td>
-            <td>0 ไซต์</td>
+            <td><span class="tag-status tag-amber" id="execTrueQcDone">11 ไซต์ (50.0%)</span></td>
+            <td id="execTrueQcLate">11 ไซต์</td>
+            <td id="execTrueQcPend">0 ไซต์</td>
+            <td id="execTrueQcOver">0 ไซต์</td>
           </tr>
           <tr>
             <td><strong>PAT Subcon</strong></td>
-            <td><span class="tag-status tag-green">16 ไซต์ (76.2%)</span></td>
-            <td>4 ไซต์</td>
-            <td>1 ไซต์</td>
-            <td><span class="tag-status tag-red">1 ไซต์</span></td>
+            <td><span class="tag-status tag-green" id="execTruePatDone">16 ไซต์ (76.2%)</span></td>
+            <td id="execTruePatLate">4 ไซต์</td>
+            <td id="execTruePatPend">1 ไซต์</td>
+            <td id="execTruePatOver"><span class="tag-status tag-red">1 ไซต์</span></td>
           </tr>
         </tbody>
       </table>
       <div style="font-size:0.75rem;font-weight:700;color:#f59e0b;margin-bottom:6px;">⚡ Action Required Sites</div>
-      <div style="font-size:0.72rem;color:#475569;line-height:1.6;background:#f8fafc;padding:8px;border-radius:6px;">
+      <div style="font-size:0.72rem;color:#475569;line-height:1.6;background:#f8fafc;padding:8px;border-radius:6px;" id="execTrueActionBox">
         • <strong>Smart QC Required:</strong> <span style="color:#22c55e;">✅ All sites are up to date 🎉</span><br>
         • <strong>PAT Subcon Required:</strong> <span style="color:#ef4444;">🔴 RYG0627_FlashRevisit_EAS R3 (Aging 37d — Over SLA, GSC HW)</span><br>
         • <strong>Rework Required:</strong> <span style="color:#22c55e;">✅ No rework required 🎉</span>
@@ -884,7 +884,7 @@ Telecom Rollout (HAE & TME)
 <script>
   /* ── 1. Financial Highlights: Bar + Dual Line Combo Chart ── */
   const ctxCombo = document.getElementById('financialHighlightsChart').getContext('2d');
-  new Chart(ctxCombo, {
+  window.execComboChart = new Chart(ctxCombo, {
     type: 'bar',
     data: {
       labels: ['WK44', 'WK45', 'WK46', 'WK47', 'WK48 (Plan)'],
@@ -949,7 +949,7 @@ Telecom Rollout (HAE & TME)
 
   /* ── 2. Portfolio Donut Chart ── */
   const ctxDonut = document.getElementById('portfolioDonutChart').getContext('2d');
-  new Chart(ctxDonut, {
+  window.execDonutChart = new Chart(ctxDonut, {
     type: 'doughnut',
     data: {
       labels: ['Completed (HAE)', 'On Process (HAE)', 'Completed (TME)'],
@@ -978,6 +978,373 @@ Telecom Rollout (HAE & TME)
           }
         }
       }
+    }
+  });
+
+  let currentWeekNum = '48';
+
+  /* ── Sync Live Data from summary.html (localStorage) ── */
+  function syncFromSummaryStorage() {
+    try {
+      const dashRaw = localStorage.getItem('dashboardData2026_v16');
+      const wrRaw = localStorage.getItem('weeklyReport2026_v4');
+      if (!dashRaw && !wrRaw) return;
+
+      const dash = dashRaw ? JSON.parse(dashRaw) : {};
+      const v = dash.vals || {};
+      const wr = wrRaw ? JSON.parse(wrRaw) : {};
+
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el && val !== undefined && val !== '') el.textContent = val; };
+      const setHtml = (id, val) => { const el = document.getElementById(id); if (el && val !== undefined && val !== '') el.innerHTML = val; };
+      const parseNum = s => { const n = Number(String(s || '').replace(/[^0-9.-]/g, '')); return isNaN(n) ? 0 : n; };
+      const fmtInt = n => Math.round(Number(n) || 0).toLocaleString('th-TH');
+      const fmtM = n => (Number(n || 0) / 1e6).toFixed(2) + 'M ฿';
+
+      // Show Synced badge
+      const syncBadge = document.getElementById('execSyncBadge');
+      if (syncBadge) syncBadge.style.display = 'inline-block';
+
+      // 1. Week Number
+      const wkMatch = String(v.weekBadge || wr.wrWeekLabel || '').match(/(\d+)/);
+      if (wkMatch) {
+        currentWeekNum = wkMatch[1];
+        setTxt('execMainTitle', `🏛️ 1. สรุปความคืบหน้าประจำสัปดาห์ที่ ${currentWeekNum} / 2026`);
+        setTxt('execWeekBadge', `WK${currentWeekNum} · 2026`);
+        document.title = `Executive Strategic Dashboard 2026 | WK${currentWeekNum}`;
+      }
+
+      // 2. Site Completion & KPI Ribbon
+      const compN = parseNum(v.legendCompleted || wr.wrCompleted);
+      const procN = parseNum(v.legendOnProcess || wr.wrOnProcess);
+      const cancN = parseNum(v.legendRemaining);
+      const totalN = parseNum(v.kpiTotalSites || wr.wrTotal) || (compN + procN + cancN);
+      if (totalN > 0) {
+        const compPct = ((compN / totalN) * 100).toFixed(1);
+        const procPct = ((procN / totalN) * 100).toFixed(1);
+        const cancPct = ((cancN / totalN) * 100).toFixed(1);
+        setHtml('execKpiCompleted', `${compN} <span style="font-size:0.85rem;font-weight:600;color:#10b981;">(${compPct}%)</span>`);
+        setHtml('execKpiOnProcess', `${procN} <span style="font-size:0.85rem;font-weight:600;color:#3b82f6;">(${procPct}%)</span>`);
+        if (v.kpiTotalSitesSub) setTxt('execKpiCompletedSub', v.kpiTotalSitesSub);
+        else if (wr.wrHaeTme) setTxt('execKpiCompletedSub', wr.wrHaeTme);
+
+        setTxt('execSiteTitle', `🥧 2. Site Completion (${totalN} ไซต์)`);
+        setTxt('execLegCompleted', `${compN} ไซต์ (${compPct}%)`);
+        setTxt('execLegOnProcess', `${procN} ไซต์ (${procPct}%)`);
+        setTxt('execLegCancel', `${cancN} ไซต์ (${cancPct}%)`);
+
+        // Update Donut Chart
+        if (window.execDonutChart && dash.charts && Array.isArray(dash.charts.donut) && dash.charts.donut.length >= 2) {
+          const dArr = dash.charts.donut;
+          if (dArr.length >= 3) {
+            window.execDonutChart.data.labels = ['Completed', 'On Process', 'Cancel'];
+            window.execDonutChart.data.datasets[0].data = [dArr[0], dArr[1], dArr[2]];
+            window.execDonutChart.options.plugins.tooltip.callbacks.label = c => ` ${c.label}: ${c.raw} ไซต์ (${((c.raw / totalN) * 100).toFixed(1)}%)`;
+          } else {
+            window.execDonutChart.data.datasets[0].data = dArr;
+          }
+          window.execDonutChart.update();
+        }
+      }
+
+      // Finance KPI & Section 5
+      if (v.finIncome) {
+        setTxt('execKpiIncome', fmtInt(parseNum(v.finIncome)) + ' ฿');
+        setTxt('execFinIncome', v.finIncome);
+      }
+      const compInc = v.wrCompletedIncome || wr.wrCompletedIncome;
+      if (compInc) {
+        const compIncVal = parseNum(compInc);
+        const subTxt = compIncVal > 0 ? `Completed Income ${fmtM(compIncVal)}` : `Completed Income ${compInc}`;
+        setTxt('execKpiIncomeSub', subTxt);
+        setTxt('execFinIncomeSub', subTxt);
+      }
+      if (v.finBacklog) {
+        const blVal = parseNum(v.finBacklog);
+        setTxt('execKpiBacklog', fmtInt(blVal) + ' ฿');
+        setTxt('execFinRemainSub', `จาก Remaining Backlog ${fmtM(blVal)}`);
+      }
+      if (v.blDiff) setTxt('execKpiBacklogSub', v.blDiff);
+      if (v.finAR) setTxt('execFinAR', v.finAR);
+      if (v.finAP) setTxt('execFinAP', v.finAP);
+      if (v.remUnfulfillTotal) setTxt('execFinRemain', v.remUnfulfillTotal);
+
+      // 3. Document Status (AC1 & AC2)
+      if (v.finAC1Pct) setTxt('execAc1Pct', v.finAC1Pct);
+      if (v.finAC2Pct) setTxt('execAc2Pct', v.finAC2Pct);
+      if (v.rawAc1Amt) setTxt('execAc1AmtSub', v.rawAc1Amt);
+      if (v.rawAc2Amt) setTxt('execAc2AmtSub', v.rawAc2Amt);
+
+      const ac1AvgTxt = v.finAC1Aging || v.rawAc1Aging || wr.wrAc1Avg;
+      if (ac1AvgTxt) setTxt('execAc1Aging', `${parseNum(ac1AvgTxt).toFixed(2)} วัน`);
+      if (v.rawAc1AgingMin || v.rawAc1AgingMax) {
+        setTxt('execAc1MinMax', `Min ${v.rawAc1AgingMin || '-'} · Max ${v.rawAc1AgingMax || '-'}`);
+      }
+
+      const ac2AvgTxt = v.finAC2Aging || v.rawAc2Aging || wr.wrAc2Avg;
+      const ac2MaxTxt = v.rawAc2AgingMax || wr.wrAc2Max || '254d';
+      if (ac2AvgTxt) {
+        const ac2Num = parseNum(ac2AvgTxt).toFixed(2);
+        setTxt('execAc2Aging', `${ac2Num} วัน`);
+        setHtml('execKpiAc2Aging', `${ac2Num}d <span style="font-size:0.78rem;color:#ef4444;font-weight:600;">Max ${String(ac2MaxTxt).replace(/\.0d$/,'d')}</span>`);
+      }
+      if (v.rawAc2AgingMin || v.rawAc2AgingMax) {
+        setTxt('execAc2MinMax', `Min ${v.rawAc2AgingMin || '-'} · 🚨 Max ${v.rawAc2AgingMax || '-'}`);
+      }
+
+      // 4. Financial Details — Part 4 Breakdown & Combo Chart
+      const actVals = [v.dtlActWk1, v.dtlActWk2, v.dtlActWk3, v.dtlActWk4, v.dtlActWk5];
+      const actLbls = [v.lblActWk1 || 'WK44', v.lblActWk2 || 'WK45', v.lblActWk3 || 'WK46', v.lblActWk4 || 'WK47', v.lblActWk5 || `WK${currentWeekNum}`];
+      let sum5Wk = 0;
+      actVals.forEach((val, idx) => {
+        if (val !== undefined) {
+          setTxt(`execDtlActWk${idx + 1}`, val);
+          sum5Wk += parseNum(val);
+        }
+        setTxt(`execLblActWk${idx + 1}`, actLbls[idx]);
+      });
+      if (actVals.some(x => x !== undefined)) {
+        setTxt('execDtlActTotal', fmtInt(sum5Wk) + ' ฿');
+        setTxt('execDtlActNov', fmtInt(sum5Wk) + ' ฿');
+      }
+      if (v.dtlActHuawei) setTxt('execDtlActHuawei', v.dtlActHuawei);
+      if (v.dtlActTrueTuc) setTxt('execDtlActTrueTuc', v.dtlActTrueTuc);
+
+      if (v.dtlAC1WK28) setTxt('execDtlAc1Prev', v.dtlAC1WK28);
+      const ac1_2325 = parseNum(v.dtlAC12023) + parseNum(v.dtlAC12024) + parseNum(v.dtlAC12025);
+      if (v.dtlAC12023 !== undefined) setTxt('execDtlAc12325', fmtInt(ac1_2325) + ' ฿');
+      if (v.dtlAC12026) setTxt('execDtlAc12026', v.dtlAC12026);
+      if (v.dtlAC1Total) setTxt('execDtlAc1Total', v.dtlAC1Total);
+
+      if (v.dtlAC2WK28) setTxt('execDtlAc2Prev', v.dtlAC2WK28);
+      const ac2_2325 = parseNum(v.dtlAC22023) + parseNum(v.dtlAC22024) + parseNum(v.dtlAC22025);
+      if (v.dtlAC22023 !== undefined) setTxt('execDtlAc22325', fmtInt(ac2_2325) + ' ฿');
+      if (v.dtlAC22026) setTxt('execDtlAc22026', v.dtlAC22026);
+      if (v.dtlAC2Total) setTxt('execDtlAc2Total', v.dtlAC2Total);
+
+      setTxt('execLblAc12325', `WK${currentWeekNum} Plan (2023-25)`);
+      setTxt('execLblAc12026', `WK${currentWeekNum} Plan (2026)`);
+      setTxt('execLblAc1Total', `WK${currentWeekNum} TOTAL`);
+      setTxt('execLblAc22325', `WK${currentWeekNum} Plan (2023-25)`);
+      setTxt('execLblAc22026', `WK${currentWeekNum} Plan (2026)`);
+      setTxt('execLblAc2Total', `WK${currentWeekNum} TOTAL`);
+
+      if (window.execComboChart) {
+        const planSum = parseNum(v.dtlAC1Total) + parseNum(v.dtlAC2Total);
+        if (actVals.some(x => x !== undefined)) {
+          window.execComboChart.data.labels = [actLbls[0], actLbls[1], actLbls[2], actLbls[3], `${actLbls[4]} (Plan)`];
+          window.execComboChart.data.datasets[0].data = [
+            parseNum(actVals[0]), parseNum(actVals[1]), parseNum(actVals[2]), parseNum(actVals[3]),
+            planSum > 0 ? planSum : parseNum(actVals[4])
+          ];
+        }
+        if (v.finAC1Pct) window.execComboChart.data.datasets[1].data[4] = parseFloat(parseNum(v.finAC1Pct).toFixed(1));
+        if (v.finAC2Pct) window.execComboChart.data.datasets[2].data[4] = parseFloat(parseNum(v.finAC2Pct).toFixed(1));
+        window.execComboChart.update();
+      }
+
+      // 6. Portfolio Performance
+      if (v.dtlOnProcHAEMBB) setTxt('execPortHaeMbbAmt', v.dtlOnProcHAEMBB);
+      if (v.dtlOnProcMBB) setTxt('execPortTmeMbbAmt', v.dtlOnProcMBB);
+      if (v.dtlOnProcIPRAN) setTxt('execPortTmeIpranAmt', v.dtlOnProcIPRAN);
+      if (v.dtlOnProcBATT) setTxt('execPortTmeBattAmt', v.dtlOnProcBATT);
+
+      // 7. Milestone Aging
+      if (v.execHaeM1) setTxt('execHaeM1Val', `${parseNum(v.execHaeM1).toFixed(2)} วัน`);
+      if (v.execTmeM1) setTxt('execTmeM1Val', `${parseNum(v.execTmeM1).toFixed(2)} วัน`);
+
+      // 8. DOC Owner
+      if (v.docHathairatSites) setTxt('execDocHathairatSites', v.docHathairatSites);
+      if (v.docHathairatAC1Amt || v.docHathairatAC1) setTxt('execDocHathairatAc1', `${v.docHathairatAC1Amt || '-'} (${v.docHathairatAC1 || '-'})`);
+      if (v.docHathairatAC2Amt || v.docHathairatAC2) setTxt('execDocHathairatAc2', `${v.docHathairatAC2Amt || '-'} (${v.docHathairatAC2 || '-'})`);
+
+      if (v.docApichartSites) setTxt('execDocApichartSites', v.docApichartSites);
+      if (v.docApichartAC1Amt || v.docApichartAC1) setTxt('execDocApichartAc1', `${v.docApichartAC1Amt || '-'} (${v.docApichartAC1 || '-'})`);
+      if (v.docApichartAC2Amt || v.docApichartAC2) setTxt('execDocApichartAc2', `${v.docApichartAC2Amt || '-'} (${v.docApichartAC2 || '-'})`);
+
+      if (v.docSermsiriSites) setTxt('execDocSermsiriSites', v.docSermsiriSites);
+      if (v.docSermsiriAC1Amt || v.docSermsiriAC1) setTxt('execDocSermsiriAc1', `${v.docSermsiriAC1Amt || '-'} (${v.docSermsiriAC1 || '-'})`);
+      if (v.docSermsiriAC2Amt || v.docSermsiriAC2) setTxt('execDocSermsiriAc2', `${v.docSermsiriAC2Amt || '-'} (${v.docSermsiriAC2 || '-'})`);
+
+      if (v.docAdisakSites) setTxt('execDocAdisakSites', v.docAdisakSites);
+      if (v.docAdisakAC1Amt || v.docAdisakAC1) setTxt('execDocAdisakAc1', `${v.docAdisakAC1Amt || '-'} (${v.docAdisakAC1 || '-'})`);
+      if (v.docAdisakAC2Amt || v.docAdisakAC2) setTxt('execDocAdisakAc2', `${v.docAdisakAC2Amt || '-'} (${v.docAdisakAC2 || '-'})`);
+
+      // 9. SLA PE Owner (sync from summary.html #peOwnerBody)
+      if (v.peOwnerBody && v.peOwnerBody.includes('<tr')) {
+        const tmp = document.createElement('tbody');
+        tmp.innerHTML = v.peOwnerBody;
+        const rows = Array.from(tmp.querySelectorAll('tr'));
+        if (rows.length && !rows[0].textContent.includes('No data')) {
+          const execRows = rows.map(tr => {
+            const tds = tr.querySelectorAll('td');
+            if (tds.length < 6) return '';
+            const owner = tds[0].textContent.trim();
+            const sites = tds[1].textContent.trim();
+            const ms1 = tds[2].textContent.trim();
+            const ms1mm = tds[3].textContent.trim();
+            const ms2 = tds[4].textContent.trim();
+            const ms2mm = tds[5].textContent.trim();
+            const ms2Num = parseNum(ms2);
+            let perf = 'ปกติ ผ่านเกณฑ์ SLA';
+            let ms2Cls = 'tag-blue';
+            if (ms2 === '-') { perf = 'รอปิดข้อมูล Aging'; }
+            else if (ms2Num >= 12) { perf = '⚠️ MS2 สูงกว่าค่าเฉลี่ย'; ms2Cls = 'tag-amber'; }
+            else if (ms2Num <= 6.5) { perf = 'ดีเยี่ยม รวดเร็วทุกไซต์'; ms2Cls = 'tag-green'; }
+            const ms1Txt = ms1 === '-' ? '-' : `${ms1.replace('d','')} วัน`;
+            const ms2Txt = ms2 === '-' ? '-' : `${ms2.replace('d','')} วัน`;
+            return `<tr>
+              <td><strong>${owner}</strong></td>
+              <td>${sites} ไซต์</td>
+              <td><span class="tag-status tag-green">${ms1Txt}</span></td>
+              <td>${ms1mm}</td>
+              <td><span class="tag-status ${ms2Cls}">${ms2Txt}</span></td>
+              <td>${ms2mm}</td>
+              <td>${perf}</td>
+            </tr>`;
+          }).join('');
+          if (execRows) setHtml('execPeOwnerBody', execRows);
+        }
+      }
+
+      // 10. SLA On-Process AIS
+      if (v.sumQcDone !== undefined) {
+        const qcD = parseNum(v.sumQcDone), qcL = parseNum(v.sumQcLate), qcP = parseNum(v.sumQcPend), qcO = parseNum(v.sumQcOver);
+        const qcTot = qcD + qcL + qcP + qcO;
+        const qcPct = qcTot > 0 ? ((qcD / qcTot) * 100).toFixed(1) : '0.0';
+        setTxt('execAisQcDone', `${qcD} ไซต์ (${qcPct}%)`);
+        setTxt('execAisQcLate', `${qcL} ไซต์`);
+        setTxt('execAisQcPend', `${qcP} ไซต์`);
+        setTxt('execAisQcOver', `${qcO} ไซต์`);
+      }
+      if (v.sumPatDone !== undefined) {
+        const pD = parseNum(v.sumPatDone), pL = parseNum(v.sumPatLate), pP = parseNum(v.sumPatPend), pO = parseNum(v.sumPatOver);
+        const pTot = pD + pL + pP + pO;
+        const pPct = pTot > 0 ? ((pD / pTot) * 100).toFixed(1) : '0.0';
+        setTxt('execAisPatDone', `${pD} ไซต์ (${pPct}%)`);
+        setTxt('execAisPatLate', `${pL} ไซต์`);
+        setTxt('execAisPatPend', `${pP} ไซต์`);
+        setTxt('execAisPatOver', `${pO} ไซต์`);
+      }
+      const parseActionRows = (tbodyHtml, hasAssign) => {
+        if (!tbodyHtml) return null;
+        const tmp = document.createElement('tbody');
+        tmp.innerHTML = tbodyHtml;
+        const items = [];
+        Array.from(tmp.querySelectorAll('tr')).forEach(tr => {
+          const tds = tr.querySelectorAll('td');
+          if (!tds.length) return;
+          if (tds.length === 1 && tds[0].getAttribute('colspan')) {
+            items.push(tds[0].textContent.trim());
+          } else if (tds.length >= 2) {
+            const site = tds[0].textContent.trim();
+            const age = tds[1].textContent.trim();
+            const assign = hasAssign && tds[2] ? ` – ${tds[2].textContent.trim()}` : '';
+            items.push(`• ${site} (${age})${assign}`);
+          }
+        });
+        return items;
+      };
+      const aisQcItems = parseActionRows(v.slaSmartQcBody, false);
+      if (aisQcItems && aisQcItems.length) {
+        setTxt('execAisQcTitle', `⚡ Action Required: SMART QC (${aisQcItems[0].includes('up to date') ? 0 : aisQcItems.length} ไซต์)`);
+        setHtml('execAisQcList', aisQcItems.join('<br>'));
+      }
+      const aisPatItems = parseActionRows(v.slaPatSubconBody, true);
+      if (aisPatItems && aisPatItems.length) {
+        setTxt('execAisPatTitle', `⚡ Action: PAT SUBCON (${aisPatItems[0].includes('up to date') ? 0 : aisPatItems.length} ไซต์)`);
+        setHtml('execAisPatList', aisPatItems.join('<br>'));
+      }
+      const aisReworkItems = parseActionRows(v.slaReworkBody, true);
+      if (aisReworkItems && aisReworkItems.length) {
+        setHtml('execAisReworkList', aisReworkItems.join('<br>'));
+      }
+      setTxt('execAisSourceNote', `*อัปเดตตรงตามข้อมูล Full Dashboard (WK${currentWeekNum})`);
+
+      // 11. SLA On-Process TRUE
+      if (v.sumQcDoneTrue !== undefined) {
+        const tQcD = parseNum(v.sumQcDoneTrue), tQcL = parseNum(v.sumQcLateTrue), tQcP = parseNum(v.sumQcPendTrue), tQcO = parseNum(v.sumQcOverTrue);
+        const tQcTot = tQcD + tQcL + tQcP + tQcO;
+        const tQcPct = tQcTot > 0 ? ((tQcD / tQcTot) * 100).toFixed(1) : '0.0';
+        setTxt('execTrueQcDone', `${tQcD} ไซต์ (${tQcPct}%)`);
+        setTxt('execTrueQcLate', `${tQcL} ไซต์`);
+        setTxt('execTrueQcPend', `${tQcP} ไซต์`);
+        setTxt('execTrueQcOver', `${tQcO} ไซต์`);
+      }
+      if (v.sumPatDoneTrue !== undefined) {
+        const tPD = parseNum(v.sumPatDoneTrue), tPL = parseNum(v.sumPatLateTrue), tPP = parseNum(v.sumPatPendTrue), tPO = parseNum(v.sumPatOverTrue);
+        const tPTot = tPD + tPL + tPP + tPO;
+        const tPPct = tPTot > 0 ? ((tPD / tPTot) * 100).toFixed(1) : '0.0';
+        setTxt('execTruePatDone', `${tPD} ไซต์ (${tPPct}%)`);
+        setTxt('execTruePatLate', `${tPL} ไซต์`);
+        setTxt('execTruePatPend', `${tPP} ไซต์`);
+        setHtml('execTruePatOver', tPO > 0 ? `<span class="tag-status tag-red">${tPO} ไซต์</span>` : `${tPO} ไซต์`);
+      }
+      const tQcItems = parseActionRows(v.slaSmartQcBodyTrue, false);
+      const tPatItems = parseActionRows(v.slaPatSubconBodyTrue, true);
+      const tRwItems = parseActionRows(v.slaReworkBodyTrue, true);
+      if (tQcItems || tPatItems || tRwItems) {
+        setHtml('execTrueActionBox',
+          `• <strong>Smart QC Required:</strong> ${tQcItems ? tQcItems.join(', ') : '✅ All sites are up to date 🎉'}<br>` +
+          `• <strong>PAT Subcon Required:</strong> ${tPatItems ? tPatItems.join(', ') : '✅ All sites are up to date 🎉'}<br>` +
+          `• <strong>Rework Required:</strong> ${tRwItems ? tRwItems.join(', ') : '✅ No rework required 🎉'}`
+        );
+      }
+
+      // 12. Regenerate LINE / Email Summary Box
+      const lineEl = document.getElementById('lineSnippet');
+      if (lineEl) {
+        const cPct = totalN > 0 ? ((compN / totalN) * 100).toFixed(1) : '-';
+        const pPct = totalN > 0 ? ((procN / totalN) * 100).toFixed(1) : '-';
+        const kPct = totalN > 0 ? ((cancN / totalN) * 100).toFixed(1) : '0.0';
+        lineEl.textContent =
+`📊 สรุปความคืบหน้าโครงการประจำสัปดาห์ที่ ${currentWeekNum}/2026
+Telecom Rollout (HAE & TME)
+
+══════════════════════
+1. สรุปความคืบหน้าภาพรวม (WK${currentWeekNum}/2026)
+2. Site Completion (รวม ${totalN} ไซต์)
+   • 2.1 Completed: ${compN} ไซต์ (${cPct}%) ✅
+   • 2.2 On Process: ${procN} ไซต์ (${pPct}%) ⏳
+   • 2.3 Cancel: ${cancN} ไซต์ (${kPct}%)
+
+3. Document Status
+   • 3.1 AC1 % เก็บได้: ${document.getElementById('execAc1Pct')?.textContent || '-'} (${document.getElementById('execAc1AmtSub')?.textContent || '-'})
+   • 3.2 AC2 % เก็บได้: ${document.getElementById('execAc2Pct')?.textContent || '-'} (${document.getElementById('execAc2AmtSub')?.textContent || '-'})
+   • 3.3 AC1 Avg Aging: ${document.getElementById('execAc1Aging')?.textContent || '-'} (${document.getElementById('execAc1MinMax')?.textContent || '-'})
+   • 3.4 AC2 Avg Aging: ${document.getElementById('execAc2Aging')?.textContent || '-'} (${document.getElementById('execAc2MinMax')?.textContent || '-'})
+
+4. Financial Details — Part 4 Breakdown
+   • Actual Acceptance: 5-Week Total ${document.getElementById('execDtlActTotal')?.textContent || '-'}
+   • Actual Acceptance TOTAL: Huawei ${document.getElementById('execDtlActHuawei')?.textContent || '-'} | TRUE-TUC ${document.getElementById('execDtlActTrueTuc')?.textContent || '-'}
+   • Plan Acceptance AC#1: WK${currentWeekNum} TOTAL ${document.getElementById('execDtlAc1Total')?.textContent || '-'}
+   • Plan Acceptance AC#2: WK${currentWeekNum} TOTAL ${document.getElementById('execDtlAc2Total')?.textContent || '-'}
+
+5. Financial Health Overview
+   • 5.1 Estimate Final Income: ${document.getElementById('execFinIncome')?.textContent || '-'}
+   • 5.2 AR (รอเรียกเก็บ): ${document.getElementById('execFinAR')?.textContent || '-'}
+   • 5.3 AP (รอจ่ายช่าง): ${document.getElementById('execFinAP')?.textContent || '-'}
+   • 5.4 Unfulfilled Revenue: ${document.getElementById('execFinRemain')?.textContent || '-'} (${document.getElementById('execFinRemainSub')?.textContent || '-'})
+
+6. Portfolio Performance (Completed)
+   • 6.1 HAE-MBB: ${document.getElementById('execPortHaeMbbAmt')?.textContent || '-'}
+   • 6.2 TME-MBB: ${document.getElementById('execPortTmeMbbAmt')?.textContent || '-'}
+   • 6.3 TME-IPRAN: ${document.getElementById('execPortTmeIpranAmt')?.textContent || '-'}
+   • 6.4 TME-BATTERY: ${document.getElementById('execPortTmeBattAmt')?.textContent || '-'}
+
+7. Milestone Aging Analysis: HAE M1 ${document.getElementById('execHaeM1Val')?.textContent || '-'} | TME M1 ${document.getElementById('execTmeM1Val')?.textContent || '-'}
+8. DOC Owner: คุณหทัยรัตน์ (${document.getElementById('execDocHathairatSites')?.textContent || '-'} ไซต์), คุณอภิชาติ (${document.getElementById('execDocApichartSites')?.textContent || '-'} ไซต์), คุณเสริมศิริ (${document.getElementById('execDocSermsiriSites')?.textContent || '-'} ไซต์), คุณอดิศักดิ์ (${document.getElementById('execDocAdisakSites')?.textContent || '-'} ไซต์)
+10. SLA AIS: Smart QC ${document.getElementById('execAisQcDone')?.textContent || '-'} | PAT ${document.getElementById('execAisPatDone')?.textContent || '-'}
+11. SLA TRUE: Smart QC ${document.getElementById('execTrueQcDone')?.textContent || '-'} | PAT ${document.getElementById('execTruePatDone')?.textContent || '-'}`;
+      }
+    } catch (e) {
+      console.error('Sync from summary.html failed:', e);
+    }
+  }
+
+  window.addEventListener('DOMContentLoaded', syncFromSummaryStorage);
+  window.addEventListener('storage', (e) => {
+    if (e.key === 'dashboardData2026_v16' || e.key === 'weeklyReport2026_v4') {
+      syncFromSummaryStorage();
     }
   });
 
@@ -1019,7 +1386,7 @@ Telecom Rollout (HAE & TME)
         heightLeft -= pageHeight;
       }
 
-      pdf.save('Executive_Summary_Report_WK48.pdf');
+      pdf.save(`Executive_Summary_Report_WK${currentWeekNum}.pdf`);
     } catch (e) {
       alert('Export PDF error: ' + e.message);
     } finally {

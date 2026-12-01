@@ -3959,7 +3959,7 @@
             'lblAc1PrevWk', 'lblAc2PrevWk', 'lblAc1LatestWk', 'lblAc2LatestWk',
             'finIncome', 'finAR', 'finAP', 'finBacklog', 'finAC2Target', 'finActionPlan', 'finOnProcess',
             'finAC1Aging', 'finAC2Aging', 'finAC1Pct', 'finAC2Pct',
-            'dtlActWk1', 'dtlActWk2', 'dtlActWk3', 'dtlActWk4', 'dtlActWk5', 'dtlActJUNE', 'dtlActHuawei', 'dtlActTrueTuc',
+            'dtlActWk1', 'dtlActWk2', 'dtlActWk3', 'dtlActWk4', 'dtlActWk5', 'dtlActJUNE', 'dtlActHuawei', 'dtlActTrueTuc', 'dtlActHuawei', 'dtlActTrueTuc',
             'dtlAC1WK28', 'dtlAC12023', 'dtlAC12024', 'dtlAC12025', 'dtlAC12026', 'dtlAC1Total',
             'dtlAC1Latest_2023', 'dtlAC1Latest_2024', 'dtlAC1Latest_2025', 'dtlAC1Latest_2026', 'dtlAC1LatestTotal',
             'dtlAC2WK28', 'dtlAC22023', 'dtlAC22024', 'dtlAC22025', 'dtlAC22026', 'dtlAC2Total',
@@ -3986,9 +3986,14 @@
             'executionParadoxNotes', 'workTypeNotes',
             'sumQcDone', 'sumQcLate', 'sumQcPend', 'sumQcOver',
             'sumPatDone', 'sumPatLate', 'sumPatPend', 'sumPatOver',
+            'sumQcDoneTrue', 'sumQcLateTrue', 'sumQcPendTrue', 'sumQcOverTrue',
+            'sumPatDoneTrue', 'sumPatLateTrue', 'sumPatPendTrue', 'sumPatOverTrue',
+            'slaSmartQcBodyTrue', 'slaPatSubconBodyTrue', 'slaReworkBodyTrue',
+            'peOwnerBody', 'wrCompletedIncome',
             'docHathairatSites', 'docHathairatAC1Amt', 'docHathairatAC1', 'docHathairatAC2', 'docHathairatAC2Amt',
             'docSermsiriSites', 'docSermsiriAC1Amt', 'docSermsiriAC1', 'docSermsiriAC2', 'docSermsiriAC2Amt',
-            'docApichartSites', 'docApichartAC1Amt', 'docApichartAC1', 'docApichartAC2', 'docApichartAC2Amt'
+            'docApichartSites', 'docApichartAC1Amt', 'docApichartAC1', 'docApichartAC2', 'docApichartAC2Amt',
+            'docAdisakSites', 'docAdisakAC1Amt', 'docAdisakAC1', 'docAdisakAC1MinMax', 'docAdisakAC2', 'docAdisakAC2Amt', 'docAdisakAC2MinMax'
           ];
           const vals = {};
           VALUE_IDS.forEach(id => {
@@ -4387,7 +4392,7 @@
             'lblAc1PrevWk', 'lblAc2PrevWk', 'lblAc1LatestWk', 'lblAc2LatestWk',
           'finIncome', 'finAR', 'finAP', 'finBacklog', 'finAC2Target', 'finActionPlan', 'finOnProcess',
           'finAC1Aging', 'finAC2Aging', 'finAC1Pct', 'finAC2Pct',
-          'dtlActWk1', 'dtlActWk2', 'dtlActWk3', 'dtlActWk4', 'dtlActWk5', 'dtlActJUNE',
+          'dtlActWk1', 'dtlActWk2', 'dtlActWk3', 'dtlActWk4', 'dtlActWk5', 'dtlActJUNE', 'dtlActHuawei', 'dtlActTrueTuc',
           'dtlAC1WK28', 'dtlAC12023', 'dtlAC12024', 'dtlAC12025', 'dtlAC12026', 'dtlAC1Total',
           'dtlAC2WK28', 'dtlAC22023', 'dtlAC22024', 'dtlAC22025', 'dtlAC22026', 'dtlAC2Total',
           'dtlOnProcMBB', 'dtlOnProcIPRAN', 'dtlOnProcBATT', 'dtlOnProcHAEMBB', 'dtlOnProcTRE',
@@ -4400,6 +4405,14 @@
           'docHathairatSites', 'docHathairatAC1Amt', 'docHathairatAC1', 'docHathairatAC2', 'docHathairatAC2Amt',
           'docSermsiriSites', 'docSermsiriAC1Amt', 'docSermsiriAC1', 'docSermsiriAC2', 'docSermsiriAC2Amt',
           'docApichartSites', 'docApichartAC1Amt', 'docApichartAC1', 'docApichartAC2', 'docApichartAC2Amt',
+          'docAdisakSites', 'docAdisakAC1Amt', 'docAdisakAC1', 'docAdisakAC1MinMax', 'docAdisakAC2', 'docAdisakAC2Amt', 'docAdisakAC2MinMax',
+          'sumQcDone', 'sumQcLate', 'sumQcPend', 'sumQcOver',
+          'sumPatDone', 'sumPatLate', 'sumPatPend', 'sumPatOver',
+          'sumQcDoneTrue', 'sumQcLateTrue', 'sumQcPendTrue', 'sumQcOverTrue',
+          'sumPatDoneTrue', 'sumPatLateTrue', 'sumPatPendTrue', 'sumPatOverTrue',
+          'slaSmartQcBodyTrue', 'slaPatSubconBodyTrue', 'slaReworkBodyTrue',
+          'peOwnerBody', 'wrCompletedIncome',
+          'execHaeM1', 'execTmeM1', 'blWkLabel', 'blWk1Label', 'blWk2Label', 'blWk1Val', 'blWk2Val', 'blDiff',
           'ehsZeroAccident', 'ehsHighRisk',
           'conclusionAction', 'conclusionAssignee', 'conclusionDeadline',
           'legendCompleted', 'legendOnProcess', 'legendRemaining',
