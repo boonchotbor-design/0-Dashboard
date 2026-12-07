@@ -226,6 +226,31 @@
     .tag-red { background: #fee2e2; color: #b91c1c; }
     .tag-blue { background: #dbeafe; color: #1d4ed8; }
 
+    /* Light-theme compatibility for synced badge/table HTML from summary.html */
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+    .badge-purple { background: #ede9fe; color: #6d28d9; }
+    .badge-green { background: #dcfce7; color: #15803d; }
+    .badge-amber { background: #fef3c7; color: #b45309; }
+    .badge-red { background: #fee2e2; color: #b91c1c; }
+    .badge-blue { background: #dbeafe; color: #1d4ed8; }
+    .clean-table td[style*="var(--text-primary)"] { color: var(--text-main) !important; }
+    .sync-pill {
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      color: #a7f3d0;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 20px;
+      display: none;
+    }
+
     /* ─── Mini Breakdown Card ─── */
     .mini-card {
       background: #f8fafc;
@@ -432,11 +457,11 @@
       <!-- Actual Acceptance TOTAL -->
       <div class="mini-card">
         <div class="mini-card-title">📈 Actual Acceptance TOTAL</div>
-        <div class="metric-row"><span class="metric-label">HUAWEI (JAN-OCT)</span><span class="metric-val green" id="execDtlActHuawei">7,327,394 ฿</span></div>
-        <div class="metric-row"><span class="metric-label">TRUE-TUC (JAN-OCT)</span><span class="metric-val green" id="execDtlActTrueTuc">6,982,082 ฿</span></div>
-        <div style="font-size:0.68rem;font-weight:700;color:#64748b;margin:8px 0 4px;text-transform:uppercase;">Slide 21 — Target Nov</div>
-        <div class="metric-row"><span class="metric-label">Target Plan NOV</span><span class="metric-val amber" id="execDtlTargetNov">1,191,979 ฿</span></div>
-        <div class="metric-row"><span class="metric-label">Actual NOV</span><span class="metric-val green" id="execDtlActNov">719,121 ฿</span></div>
+        <div class="metric-row"><span class="metric-label" id="execLblActHuawei">HUAWEI (JAN-OCT)</span><span class="metric-val green" id="execDtlActHuawei">7,327,394 ฿</span></div>
+        <div class="metric-row"><span class="metric-label" id="execLblActTrueTuc">TRUE-TUC (JAN-OCT)</span><span class="metric-val green" id="execDtlActTrueTuc">6,982,082 ฿</span></div>
+        <div style="font-size:0.68rem;font-weight:700;color:#64748b;margin:8px 0 4px;text-transform:uppercase;" id="execLblSlide21Header">Slide 21 — Target Nov</div>
+        <div class="metric-row"><span class="metric-label" id="execLblTargetNov">Target Plan NOV</span><span class="metric-val amber" id="execDtlTargetNov">1,191,979 ฿</span></div>
+        <div class="metric-row"><span class="metric-label" id="execLblActNov">Actual NOV</span><span class="metric-val green" id="execDtlActNov">719,121 ฿</span></div>
       </div>
 
       <!-- Plan: Acceptance AC#1 (WK47 & WK48) -->
@@ -546,13 +571,13 @@
           <tr>
             <td><strong>HAE Milestone</strong></td>
             <td><span class="tag-status tag-green" id="execHaeM1Val">4.00 วัน</span></td>
-            <td><span class="tag-status tag-blue">7.60 วัน</span></td>
+            <td><span class="tag-status tag-blue" id="execHaeM2Val">7.60 วัน</span></td>
             <td>หน้างานคล่องตัวสูง</td>
           </tr>
           <tr>
             <td><strong>TME Milestone</strong></td>
             <td><span class="tag-status tag-green" id="execTmeM1Val">5.14 วัน</span></td>
-            <td><span class="tag-status tag-blue">7.60 วัน</span></td>
+            <td><span class="tag-status tag-blue" id="execTmeM2Val">7.60 วัน</span></td>
             <td>หน้างานทำได้ตามเกณฑ์</td>
           </tr>
           <tr>
@@ -1058,12 +1083,30 @@ Telecom Rollout (HAE & TME)
         setTxt('execKpiIncomeSub', subTxt);
         setTxt('execFinIncomeSub', subTxt);
       }
-      if (v.finBacklog) {
-        const blVal = parseNum(v.finBacklog);
+      const blRaw = v.blWk2Val || v.finBacklog;
+      if (blRaw) {
+        const blVal = parseNum(blRaw);
         setTxt('execKpiBacklog', fmtInt(blVal) + ' ฿');
         setTxt('execFinRemainSub', `จาก Remaining Backlog ${fmtM(blVal)}`);
       }
-      if (v.blDiff) setTxt('execKpiBacklogSub', v.blDiff);
+      if (v.blWk1Val && v.blWk2Val) {
+        const wk1Bl = parseNum(v.blWk1Val);
+        const wk2Bl = parseNum(v.blWk2Val);
+        const diffBl = wk2Bl - wk1Bl;
+        const pctBl = wk1Bl > 0 ? ((diffBl / wk1Bl) * 100).toFixed(1) : '0.0';
+        const blSubEl = document.getElementById('execKpiBacklogSub');
+        if (blSubEl) {
+          if (diffBl <= 0) {
+            blSubEl.className = 'kpi-sub up';
+            blSubEl.textContent = `▼ ลดลง ${fmtInt(diffBl)} ฿ (${pctBl}%)`;
+          } else {
+            blSubEl.className = 'kpi-sub down';
+            blSubEl.textContent = `▲ เพิ่มขึ้น +${fmtInt(diffBl)} ฿ (+${pctBl}%)`;
+          }
+        }
+      } else if (v.blDiff) {
+        setTxt('execKpiBacklogSub', v.blDiff);
+      }
       if (v.finAR) setTxt('execFinAR', v.finAR);
       if (v.finAP) setTxt('execFinAP', v.finAP);
       if (v.remUnfulfillTotal) setTxt('execFinRemain', v.remUnfulfillTotal);
@@ -1071,21 +1114,39 @@ Telecom Rollout (HAE & TME)
       // 3. Document Status (AC1 & AC2)
       if (v.finAC1Pct) setTxt('execAc1Pct', v.finAC1Pct);
       if (v.finAC2Pct) setTxt('execAc2Pct', v.finAC2Pct);
-      if (v.rawAc1Amt) setTxt('execAc1AmtSub', v.rawAc1Amt);
-      if (v.rawAc2Amt) setTxt('execAc2AmtSub', v.rawAc2Amt);
+      if (dash.charts && Array.isArray(dash.charts.doc) && dash.charts.doc.length >= 2) {
+        const totArr = dash.charts.doc[0] || [];
+        const doneArr = dash.charts.doc[1] || [];
+        if (totArr[0] > 0) setTxt('execAc1AmtSub', `${fmtInt(doneArr[0] || 0)} ฿ จาก ${fmtInt(totArr[0])} ฿`);
+        if (totArr[1] > 0) setTxt('execAc2AmtSub', `${fmtInt(doneArr[1] || 0)} ฿ จาก ${fmtInt(totArr[1])} ฿`);
+      } else {
+        if (v.rawAc1Amt) setTxt('execAc1AmtSub', v.rawAc1Amt);
+        if (v.rawAc2Amt) setTxt('execAc2AmtSub', v.rawAc2Amt);
+      }
 
-      const ac1AvgTxt = v.finAC1Aging || v.rawAc1Aging || wr.wrAc1Avg;
-      if (ac1AvgTxt) setTxt('execAc1Aging', `${parseNum(ac1AvgTxt).toFixed(2)} วัน`);
+      const pickValidAging = (...candidates) => {
+        for (const c of candidates) {
+          if (!c) continue;
+          const num = parseNum(c);
+          if (num > 0 && num < 1000) return num;
+        }
+        return null;
+      };
+
+      const ac1AvgNum = pickValidAging(v.rawAc1Aging, wr.wrAc1Avg, v.finAC1Aging);
+      if (ac1AvgNum !== null) setTxt('execAc1Aging', `${ac1AvgNum.toFixed(2)} วัน`);
       if (v.rawAc1AgingMin || v.rawAc1AgingMax) {
         setTxt('execAc1MinMax', `Min ${v.rawAc1AgingMin || '-'} · Max ${v.rawAc1AgingMax || '-'}`);
       }
 
-      const ac2AvgTxt = v.finAC2Aging || v.rawAc2Aging || wr.wrAc2Avg;
+      const ac2AvgNum = pickValidAging(v.rawAc2Aging, wr.wrAc2Avg, v.finAC2Aging);
       const ac2MaxTxt = v.rawAc2AgingMax || wr.wrAc2Max || '254d';
-      if (ac2AvgTxt) {
-        const ac2Num = parseNum(ac2AvgTxt).toFixed(2);
+      if (ac2AvgNum !== null) {
+        const ac2Num = ac2AvgNum.toFixed(2);
+        const cleanMax = String(ac2MaxTxt).replace(/\.00?d$/, 'd');
         setTxt('execAc2Aging', `${ac2Num} วัน`);
-        setHtml('execKpiAc2Aging', `${ac2Num}d <span style="font-size:0.78rem;color:#ef4444;font-weight:600;">Max ${String(ac2MaxTxt).replace(/\.0d$/,'d')}</span>`);
+        setHtml('execKpiAc2Aging', `${ac2Num}d <span style="font-size:0.78rem;color:#ef4444;font-weight:600;">Max ${cleanMax}</span>`);
+        setTxt('execKpiAc2Sub', `⚠️ Max Aging AC#2: ${cleanMax}`);
       }
       if (v.rawAc2AgingMin || v.rawAc2AgingMax) {
         setTxt('execAc2MinMax', `Min ${v.rawAc2AgingMin || '-'} · 🚨 Max ${v.rawAc2AgingMax || '-'}`);
@@ -1102,12 +1163,20 @@ Telecom Rollout (HAE & TME)
         }
         setTxt(`execLblActWk${idx + 1}`, actLbls[idx]);
       });
-      if (actVals.some(x => x !== undefined)) {
+      if (v.dtlActJUNE) {
+        setTxt('execDtlActTotal', v.dtlActJUNE);
+      } else if (actVals.some(x => x !== undefined)) {
         setTxt('execDtlActTotal', fmtInt(sum5Wk) + ' ฿');
-        setTxt('execDtlActNov', fmtInt(sum5Wk) + ' ฿');
       }
+      if (v.lblActHuawei) setTxt('execLblActHuawei', v.lblActHuawei);
       if (v.dtlActHuawei) setTxt('execDtlActHuawei', v.dtlActHuawei);
+      if (v.lblActTrueTuc) setTxt('execLblActTrueTuc', v.lblActTrueTuc);
       if (v.dtlActTrueTuc) setTxt('execDtlActTrueTuc', v.dtlActTrueTuc);
+      if (v.lblSlide21Plan) setTxt('execLblTargetNov', v.lblSlide21Plan.replace('Acceptance ', ''));
+      if (v.dtlSlide21Plan) setTxt('execDtlTargetNov', v.dtlSlide21Plan);
+      if (v.lblSlide21Actual) setTxt('execLblActNov', v.lblSlide21Actual.replace('Acceptance ', ''));
+      if (v.dtlSlide21Actual) setTxt('execDtlActNov', v.dtlSlide21Actual);
+      else if (actVals.some(x => x !== undefined)) setTxt('execDtlActNov', fmtInt(sum5Wk) + ' ฿');
 
       if (v.dtlAC1WK28) setTxt('execDtlAc1Prev', v.dtlAC1WK28);
       const ac1_2325 = parseNum(v.dtlAC12023) + parseNum(v.dtlAC12024) + parseNum(v.dtlAC12025);
@@ -1142,32 +1211,82 @@ Telecom Rollout (HAE & TME)
         window.execComboChart.update();
       }
 
-      // 6. Portfolio Performance
-      if (v.dtlOnProcHAEMBB) setTxt('execPortHaeMbbAmt', v.dtlOnProcHAEMBB);
-      if (v.dtlOnProcMBB) setTxt('execPortTmeMbbAmt', v.dtlOnProcMBB);
-      if (v.dtlOnProcIPRAN) setTxt('execPortTmeIpranAmt', v.dtlOnProcIPRAN);
-      if (v.dtlOnProcBATT) setTxt('execPortTmeBattAmt', v.dtlOnProcBATT);
+      // 6. Portfolio Performance (Completed sites & revenue)
+      if (v.ppHaeMbbAmt) setTxt('execPortHaeMbbAmt', v.ppHaeMbbAmt);
+      if (v.ppHaeMbbSites) setTxt('execPortHaeMbbSites', `${v.ppHaeMbbSites} (เสร็จสิ้นแล้ว)`);
+      if (v.ppTmeMbbAmt) setTxt('execPortTmeMbbAmt', v.ppTmeMbbAmt);
+      if (v.ppTmeMbbSites) setTxt('execPortTmeMbbSites', `${v.ppTmeMbbSites} (เสร็จสมบูรณ์)`);
+      if (v.ppTmeIpranAmt) setTxt('execPortTmeIpranAmt', v.ppTmeIpranAmt);
+      if (v.ppTmeIpranSites) setTxt('execPortTmeIpranSites', `${v.ppTmeIpranSites} (เสร็จสมบูรณ์)`);
+      if (v.ppTmeBattAmt) setTxt('execPortTmeBattAmt', v.ppTmeBattAmt);
+      if (v.ppTmeBattSites) setTxt('execPortTmeBattSites', `${v.ppTmeBattSites} (เสร็จสมบูรณ์)`);
+      const tmeSum = parseNum(v.ppTmeMbbSites) + parseNum(v.ppTmeIpranSites) + parseNum(v.ppTmeBattSites);
+      if (tmeSum > 0) setTxt('execLegTme', `${tmeSum} ไซต์ (ปิดครบ 🎉)`);
 
       // 7. Milestone Aging
       if (v.execHaeM1) setTxt('execHaeM1Val', `${parseNum(v.execHaeM1).toFixed(2)} วัน`);
       if (v.execTmeM1) setTxt('execTmeM1Val', `${parseNum(v.execTmeM1).toFixed(2)} วัน`);
+      if (v.milestoneWorkTypeBody && v.milestoneWorkTypeBody.includes('<tr') && !v.milestoneWorkTypeBody.includes('No data')) {
+        const tmpMs = document.createElement('tbody');
+        tmpMs.innerHTML = v.milestoneWorkTypeBody;
+        const msRows = Array.from(tmpMs.querySelectorAll('tr')).filter(tr => tr.querySelectorAll('td').length >= 7);
+        if (msRows.length) {
+          const baseRows = [
+            `<tr><td><strong>HAE Milestone</strong></td><td><span class="tag-status tag-green" id="execHaeM1Val">${v.execHaeM1 ? parseNum(v.execHaeM1).toFixed(2) + ' วัน' : '-'}</span></td><td><span class="tag-status tag-blue" id="execHaeM2Val">-</span></td><td>หน้างานคล่องตัวสูง</td></tr>`,
+            `<tr><td><strong>TME Milestone</strong></td><td><span class="tag-status tag-green" id="execTmeM1Val">${v.execTmeM1 ? parseNum(v.execTmeM1).toFixed(2) + ' วัน' : '-'}</span></td><td><span class="tag-status tag-blue" id="execTmeM2Val">-</span></td><td>หน้างานทำได้ตามเกณฑ์</td></tr>`
+          ];
+          const wtRows = msRows.map(tr => {
+            const tds = tr.querySelectorAll('td');
+            const name = tds[0].textContent.trim();
+            const m1Avg = tds[1].textContent.trim();
+            const m1Min = tds[2].textContent.trim();
+            const m1Max = tds[3].textContent.trim();
+            const m2Avg = tds[4].textContent.trim();
+            const m2Min = tds[5].textContent.trim();
+            const m2Max = tds[6].textContent.trim();
+            const m2Num = parseNum(m2Avg);
+            const status = m2Num >= 15 ? 'M2 มีไซต์ค้างนาน' : 'เสร็จตาม SLA ปกติ';
+            return `<tr><td><strong>Work Type: ${name}</strong></td><td>${m1Avg} (Min ${m1Min} / Max ${m1Max})</td><td>${m2Avg} (Min ${m2Min} / Max ${m2Max})</td><td>${status}</td></tr>`;
+          });
+          setHtml('execMilestoneBody', baseRows.concat(wtRows).join(''));
+        }
+      }
 
       // 8. DOC Owner
+      const setDocStatus = (elId, ac2Str) => {
+        const n = parseNum(ac2Str);
+        if (!ac2Str || n <= 0) return;
+        if (n >= 100) setHtml(elId, '<span class="tag-status tag-red">🚨 Critical AC2</span>');
+        else if (n >= 45) setHtml(elId, '<span class="tag-status tag-amber">⚠️ High Aging</span>');
+        else setHtml(elId, '<span class="tag-status tag-green">Good Flow</span>');
+      };
       if (v.docHathairatSites) setTxt('execDocHathairatSites', v.docHathairatSites);
       if (v.docHathairatAC1Amt || v.docHathairatAC1) setTxt('execDocHathairatAc1', `${v.docHathairatAC1Amt || '-'} (${v.docHathairatAC1 || '-'})`);
-      if (v.docHathairatAC2Amt || v.docHathairatAC2) setTxt('execDocHathairatAc2', `${v.docHathairatAC2Amt || '-'} (${v.docHathairatAC2 || '-'})`);
+      if (v.docHathairatAC2Amt || v.docHathairatAC2) {
+        setTxt('execDocHathairatAc2', `${v.docHathairatAC2Amt || '-'} (${v.docHathairatAC2 || '-'})`);
+        setDocStatus('execDocHathairatStatus', v.docHathairatAC2);
+      }
 
       if (v.docApichartSites) setTxt('execDocApichartSites', v.docApichartSites);
       if (v.docApichartAC1Amt || v.docApichartAC1) setTxt('execDocApichartAc1', `${v.docApichartAC1Amt || '-'} (${v.docApichartAC1 || '-'})`);
-      if (v.docApichartAC2Amt || v.docApichartAC2) setTxt('execDocApichartAc2', `${v.docApichartAC2Amt || '-'} (${v.docApichartAC2 || '-'})`);
+      if (v.docApichartAC2Amt || v.docApichartAC2) {
+        setTxt('execDocApichartAc2', `${v.docApichartAC2Amt || '-'} (${v.docApichartAC2 || '-'})`);
+        setDocStatus('execDocApichartStatus', v.docApichartAC2);
+      }
 
       if (v.docSermsiriSites) setTxt('execDocSermsiriSites', v.docSermsiriSites);
       if (v.docSermsiriAC1Amt || v.docSermsiriAC1) setTxt('execDocSermsiriAc1', `${v.docSermsiriAC1Amt || '-'} (${v.docSermsiriAC1 || '-'})`);
-      if (v.docSermsiriAC2Amt || v.docSermsiriAC2) setTxt('execDocSermsiriAc2', `${v.docSermsiriAC2Amt || '-'} (${v.docSermsiriAC2 || '-'})`);
+      if (v.docSermsiriAC2Amt || v.docSermsiriAC2) {
+        setTxt('execDocSermsiriAc2', `${v.docSermsiriAC2Amt || '-'} (${v.docSermsiriAC2 || '-'})`);
+        setDocStatus('execDocSermsiriStatus', v.docSermsiriAC2);
+      }
 
       if (v.docAdisakSites) setTxt('execDocAdisakSites', v.docAdisakSites);
       if (v.docAdisakAC1Amt || v.docAdisakAC1) setTxt('execDocAdisakAc1', `${v.docAdisakAC1Amt || '-'} (${v.docAdisakAC1 || '-'})`);
-      if (v.docAdisakAC2Amt || v.docAdisakAC2) setTxt('execDocAdisakAc2', `${v.docAdisakAC2Amt || '-'} (${v.docAdisakAC2 || '-'})`);
+      if (v.docAdisakAC2Amt || v.docAdisakAC2) {
+        setTxt('execDocAdisakAc2', `${v.docAdisakAC2Amt || '-'} (${v.docAdisakAC2 || '-'})`);
+        setDocStatus('execDocAdisakStatus', v.docAdisakAC2);
+      }
 
       // 9. SLA PE Owner (sync from summary.html #peOwnerBody)
       if (v.peOwnerBody && v.peOwnerBody.includes('<tr')) {

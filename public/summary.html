@@ -2521,7 +2521,8 @@
             const ac2row = p3.find(r => /AC#?2.*\(JAN-DEC\)/i.test(String(r['Owner / Type'])) || String(r['Slide Title']).includes('Performance') && String(r['Owner / Type']).includes('AC#2'));
             if (ac1row) {
               const el = document.getElementById('finAC1Aging');
-              if (el) el.textContent = ac1row['Avg Aging'] ? Number(ac1row['Avg Aging']).toFixed(1) + ' days' : '-';
+              const p3Age1 = Number(ac1row['Avg Aging']);
+              if (el && !isNaN(p3Age1) && p3Age1 > 0 && p3Age1 < 1000) el.textContent = p3Age1.toFixed(2) + ' days';
               const amt1 = Number(ac1row['Amount (THB)']) || 0;
               const done1 = Number(ac1row['Done (THB)']) || 0;
               const elPct = document.getElementById('finAC1Pct');
@@ -2529,7 +2530,8 @@
             }
             if (ac2row) {
               const el = document.getElementById('finAC2Aging');
-              if (el) el.textContent = ac2row['Avg Aging'] ? Number(ac2row['Avg Aging']).toFixed(1) + ' days' : '-';
+              const p3Age2 = Number(ac2row['Avg Aging']);
+              if (el && !isNaN(p3Age2) && p3Age2 > 0 && p3Age2 < 1000) el.textContent = p3Age2.toFixed(2) + ' days';
               const amt2 = Number(ac2row['Amount (THB)']) || 0;
               const done2 = Number(ac2row['Done (THB)']) || 0;
               const elPct = document.getElementById('finAC2Pct');
@@ -3889,22 +3891,26 @@
               window.docChart.update();
               // Update Avg Aging labels and Pct
               const setEl = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
-              if (ac1row && ac1row['Avg Aging']) {
-                setEl('docAc1Aging', Number(ac1row['Avg Aging']).toFixed(1) + ' days');
-                setEl('finAC1Aging', Number(ac1row['Avg Aging']).toFixed(1) + ' days');
+              const p3Ac1Age = ac1row ? Number(ac1row['Avg Aging']) : NaN;
+              const validP3Ac1 = !isNaN(p3Ac1Age) && p3Ac1Age > 0 && p3Ac1Age < 1000;
+              if (validP3Ac1) {
+                setEl('docAc1Aging', p3Ac1Age.toFixed(2) + ' days');
+                setEl('finAC1Aging', p3Ac1Age.toFixed(2) + ' days');
               } else if (countAc1Aging > 0) {
-                setEl('docAc1Aging', (sumAc1Aging / countAc1Aging).toFixed(1) + ' days');
-                setEl('finAC1Aging', (sumAc1Aging / countAc1Aging).toFixed(1) + ' days');
+                setEl('docAc1Aging', (sumAc1Aging / countAc1Aging).toFixed(2) + ' days');
+                setEl('finAC1Aging', (sumAc1Aging / countAc1Aging).toFixed(2) + ' days');
               } else {
                 setEl('docAc1Aging', '15.1 days');
                 setEl('finAC1Aging', '15.1 days');
               }
-              if (ac2row && ac2row['Avg Aging']) {
-                setEl('docAc2Aging', Number(ac2row['Avg Aging']).toFixed(1) + ' days');
-                setEl('finAC2Aging', Number(ac2row['Avg Aging']).toFixed(1) + ' days');
+              const p3Ac2Age = ac2row ? Number(ac2row['Avg Aging']) : NaN;
+              const validP3Ac2 = !isNaN(p3Ac2Age) && p3Ac2Age > 0 && p3Ac2Age < 1000;
+              if (validP3Ac2) {
+                setEl('docAc2Aging', p3Ac2Age.toFixed(2) + ' days');
+                setEl('finAC2Aging', p3Ac2Age.toFixed(2) + ' days');
               } else if (countAc2Aging > 0) {
-                setEl('docAc2Aging', (sumAc2Aging / countAc2Aging).toFixed(1) + ' days');
-                setEl('finAC2Aging', (sumAc2Aging / countAc2Aging).toFixed(1) + ' days');
+                setEl('docAc2Aging', (sumAc2Aging / countAc2Aging).toFixed(2) + ' days');
+                setEl('finAC2Aging', (sumAc2Aging / countAc2Aging).toFixed(2) + ' days');
               } else {
                 setEl('docAc2Aging', '59.8 days');
                 setEl('finAC2Aging', '59.8 days');
@@ -3959,7 +3965,9 @@
             'lblAc1PrevWk', 'lblAc2PrevWk', 'lblAc1LatestWk', 'lblAc2LatestWk',
             'finIncome', 'finAR', 'finAP', 'finBacklog', 'finAC2Target', 'finActionPlan', 'finOnProcess',
             'finAC1Aging', 'finAC2Aging', 'finAC1Pct', 'finAC2Pct',
-            'dtlActWk1', 'dtlActWk2', 'dtlActWk3', 'dtlActWk4', 'dtlActWk5', 'dtlActJUNE', 'dtlActHuawei', 'dtlActTrueTuc', 'dtlActHuawei', 'dtlActTrueTuc',
+            'dtlActWk1', 'dtlActWk2', 'dtlActWk3', 'dtlActWk4', 'dtlActWk5', 'dtlActJUNE', 'dtlActHuawei', 'dtlActTrueTuc',
+            'lblActJulyTotal', 'lblActHuawei', 'lblActTrueTuc', 'lblSlide21Plan', 'lblSlide21Actual', 'dtlSlide21Plan', 'dtlSlide21Actual',
+            'ppHaeMbbSites', 'ppHaeMbbAmt', 'ppTmeMbbSites', 'ppTmeMbbAmt', 'ppTmeIpranSites', 'ppTmeIpranAmt', 'ppTmeBattSites', 'ppTmeBattAmt', 'ppTotalSites', 'ppTotalHae', 'ppTotalTme',
             'dtlAC1WK28', 'dtlAC12023', 'dtlAC12024', 'dtlAC12025', 'dtlAC12026', 'dtlAC1Total',
             'dtlAC1Latest_2023', 'dtlAC1Latest_2024', 'dtlAC1Latest_2025', 'dtlAC1Latest_2026', 'dtlAC1LatestTotal',
             'dtlAC2WK28', 'dtlAC22023', 'dtlAC22024', 'dtlAC22025', 'dtlAC22026', 'dtlAC2Total',
@@ -3990,9 +3998,9 @@
             'sumPatDoneTrue', 'sumPatLateTrue', 'sumPatPendTrue', 'sumPatOverTrue',
             'slaSmartQcBodyTrue', 'slaPatSubconBodyTrue', 'slaReworkBodyTrue',
             'peOwnerBody', 'wrCompletedIncome',
-            'docHathairatSites', 'docHathairatAC1Amt', 'docHathairatAC1', 'docHathairatAC2', 'docHathairatAC2Amt',
-            'docSermsiriSites', 'docSermsiriAC1Amt', 'docSermsiriAC1', 'docSermsiriAC2', 'docSermsiriAC2Amt',
-            'docApichartSites', 'docApichartAC1Amt', 'docApichartAC1', 'docApichartAC2', 'docApichartAC2Amt',
+            'docHathairatSites', 'docHathairatAC1Amt', 'docHathairatAC1', 'docHathairatAC1MinMax', 'docHathairatAC2', 'docHathairatAC2Amt', 'docHathairatAC2MinMax',
+            'docSermsiriSites', 'docSermsiriAC1Amt', 'docSermsiriAC1', 'docSermsiriAC1MinMax', 'docSermsiriAC2', 'docSermsiriAC2Amt', 'docSermsiriAC2MinMax',
+            'docApichartSites', 'docApichartAC1Amt', 'docApichartAC1', 'docApichartAC1MinMax', 'docApichartAC2', 'docApichartAC2Amt', 'docApichartAC2MinMax',
             'docAdisakSites', 'docAdisakAC1Amt', 'docAdisakAC1', 'docAdisakAC1MinMax', 'docAdisakAC2', 'docAdisakAC2Amt', 'docAdisakAC2MinMax'
           ];
           const vals = {};
@@ -4002,8 +4010,10 @@
           });
           const dashState = {
             vals,
+            savedAt: new Date().toISOString(),
             charts: {
               backlog: window.backlogChart ? window.backlogChart.data.datasets[0].data : [],
+              backlogLabels: window.backlogChart ? [...window.backlogChart.data.labels] : [],
               donut: window.siteDonut ? window.siteDonut.data.datasets[0].data : [],
               doc: window.docChart ? [window.docChart.data.datasets[0].data, window.docChart.data.datasets[1].data] : []
             }
@@ -4393,6 +4403,8 @@
           'finIncome', 'finAR', 'finAP', 'finBacklog', 'finAC2Target', 'finActionPlan', 'finOnProcess',
           'finAC1Aging', 'finAC2Aging', 'finAC1Pct', 'finAC2Pct',
           'dtlActWk1', 'dtlActWk2', 'dtlActWk3', 'dtlActWk4', 'dtlActWk5', 'dtlActJUNE', 'dtlActHuawei', 'dtlActTrueTuc',
+          'lblActJulyTotal', 'lblActHuawei', 'lblActTrueTuc', 'lblSlide21Plan', 'lblSlide21Actual', 'dtlSlide21Plan', 'dtlSlide21Actual',
+          'ppHaeMbbSites', 'ppHaeMbbAmt', 'ppTmeMbbSites', 'ppTmeMbbAmt', 'ppTmeIpranSites', 'ppTmeIpranAmt', 'ppTmeBattSites', 'ppTmeBattAmt', 'ppTotalSites', 'ppTotalHae', 'ppTotalTme',
           'dtlAC1WK28', 'dtlAC12023', 'dtlAC12024', 'dtlAC12025', 'dtlAC12026', 'dtlAC1Total',
           'dtlAC2WK28', 'dtlAC22023', 'dtlAC22024', 'dtlAC22025', 'dtlAC22026', 'dtlAC2Total',
           'dtlOnProcMBB', 'dtlOnProcIPRAN', 'dtlOnProcBATT', 'dtlOnProcHAEMBB', 'dtlOnProcTRE',
@@ -4402,9 +4414,9 @@
           'peAdisakSites', 'peAdisakM1', 'peAdisakM2', 'peAdisakHae', 'peAdisakTme',
           'pePalagonSites', 'pePalagonM1', 'pePalagonM2', 'pePalagonHae', 'pePalagonTme',
           'docInstallAmtWK25', 'docInstallAgeWK25', 'docInstallAmtWK26', 'docInstallAgeWK26',
-          'docHathairatSites', 'docHathairatAC1Amt', 'docHathairatAC1', 'docHathairatAC2', 'docHathairatAC2Amt',
-          'docSermsiriSites', 'docSermsiriAC1Amt', 'docSermsiriAC1', 'docSermsiriAC2', 'docSermsiriAC2Amt',
-          'docApichartSites', 'docApichartAC1Amt', 'docApichartAC1', 'docApichartAC2', 'docApichartAC2Amt',
+          'docHathairatSites', 'docHathairatAC1Amt', 'docHathairatAC1', 'docHathairatAC1MinMax', 'docHathairatAC2', 'docHathairatAC2Amt', 'docHathairatAC2MinMax',
+          'docSermsiriSites', 'docSermsiriAC1Amt', 'docSermsiriAC1', 'docSermsiriAC1MinMax', 'docSermsiriAC2', 'docSermsiriAC2Amt', 'docSermsiriAC2MinMax',
+          'docApichartSites', 'docApichartAC1Amt', 'docApichartAC1', 'docApichartAC1MinMax', 'docApichartAC2', 'docApichartAC2Amt', 'docApichartAC2MinMax',
           'docAdisakSites', 'docAdisakAC1Amt', 'docAdisakAC1', 'docAdisakAC1MinMax', 'docAdisakAC2', 'docAdisakAC2Amt', 'docAdisakAC2MinMax',
           'sumQcDone', 'sumQcLate', 'sumQcPend', 'sumQcOver',
           'sumPatDone', 'sumPatLate', 'sumPatPend', 'sumPatOver',
@@ -4418,7 +4430,7 @@
           'legendCompleted', 'legendOnProcess', 'legendRemaining',
           'totalSitesText', 'projectBreakdownText',
           'slaSmartQcBody', 'slaPatSubconBody', 'slaReworkBody',
-          'soComparisonBody', 'milestoneWorkTypeBody',
+          'soCompareBody', 'milestoneWorkTypeBody',
           'soWk1Head', 'soWk2Head',
           'rawAc1Amt', 'rawAc1Aging', 'rawAc1AgingMin', 'rawAc1AgingMax',
           'rawAc2Amt', 'rawAc2Aging', 'rawAc2AgingMin', 'rawAc2AgingMax'
@@ -4433,6 +4445,7 @@
           savedAt: new Date().toISOString(),
           charts: {
             backlog: window.backlogChart ? [...window.backlogChart.data.datasets[0].data] : [],
+            backlogLabels: window.backlogChart ? [...window.backlogChart.data.labels] : [],
             donut: window.siteDonut ? [...window.siteDonut.data.datasets[0].data] : [],
             doc: window.docChart ? [[...window.docChart.data.datasets[0].data], [...window.docChart.data.datasets[1].data]] : []
           }
