@@ -382,6 +382,13 @@
             <div class="legend-text">
               <strong>2.2 On Process</strong>
               <span id="execLegOnProcess">131 ไซต์ (25.0%)</span>
+              <div id="execLegOnProcessSub" style="font-size:0.7rem;color:#64748b;margin-top:4px;line-height:1.5;padding-left:6px;border-left:2px solid #bfdbfe;">
+                <strong>2.2.1 Type On Process:</strong><br>
+                • (HAE-MBB): <strong id="execOpHaeMbb" style="color:#0f2d59;">36</strong> ไซต์<br>
+                • (TME-IPRAN): <strong id="execOpTmeIpran" style="color:#0f2d59;">0</strong> ไซต์<br>
+                • (DISMANTLE): <strong id="execOpDismantle" style="color:#0f2d59;">0</strong> ไซต์<br>
+                • (HAE-SMALL DC): <strong id="execOpHaeSmallDc" style="color:#0f2d59;">70</strong> ไซต์
+              </div>
             </div>
           </div>
           <div class="legend-item">
@@ -1057,6 +1064,14 @@ Telecom Rollout (HAE & TME)
         setTxt('execLegOnProcess', `${procN} ไซต์ (${procPct}%)`);
         setTxt('execLegCancel', `${cancN} ไซต์ (${cancPct}%)`);
 
+        // 2.2.1 On Process breakdown by type
+        if (dash.onProcTypes) {
+          setTxt('execOpHaeMbb', dash.onProcTypes.haeMbb ?? 0);
+          setTxt('execOpTmeIpran', dash.onProcTypes.tmeIpran ?? 0);
+          setTxt('execOpDismantle', dash.onProcTypes.dismantle ?? 0);
+          setTxt('execOpHaeSmallDc', dash.onProcTypes.haeSmallDc ?? 0);
+        }
+
         // Update Donut Chart
         if (window.execDonutChart && dash.charts && Array.isArray(dash.charts.donut) && dash.charts.donut.length >= 2) {
           const dArr = dash.charts.donut;
@@ -1430,6 +1445,7 @@ Telecom Rollout (HAE & TME)
 2. Site Completion (รวม ${totalN} ไซต์)
    • 2.1 Completed: ${compN} ไซต์ (${cPct}%) ✅
    • 2.2 On Process: ${procN} ไซต์ (${pPct}%) ⏳
+     2.2.1 (HAE-MBB): ${document.getElementById('execOpHaeMbb')?.textContent || 0} | (TME-IPRAN): ${document.getElementById('execOpTmeIpran')?.textContent || 0} | (DISMANTLE): ${document.getElementById('execOpDismantle')?.textContent || 0} | (HAE-SMALL DC): ${document.getElementById('execOpHaeSmallDc')?.textContent || 0} ไซต์
    • 2.3 Cancel: ${cancN} ไซต์ (${kPct}%)
 
 3. Document Status

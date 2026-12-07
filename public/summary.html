@@ -3259,6 +3259,7 @@
             minAc1Aging = Infinity; maxAc1Aging = -Infinity;
             minAc2Aging = Infinity; maxAc2Aging = -Infinity;
             countCompleted = 0; countOnProcess = 0; countCancel = 0;
+            let onProcTypes = { haeMbb: 0, tmeIpran: 0, dismantle: 0, haeSmallDc: 0, other: 0 };
             countHae = 0; countTme = 0;
             totalEstFinalIncome = 0;
             s26Rows = []; s26HeaderRow = -1;
@@ -3393,7 +3394,18 @@
                         if (!isNaN(incVal)) sumCompletedIncome += incVal;
                       }
                     }
-                    else if (status === 'on process' || status === 'in progress' || status === 'กำลังดำเนินการ') countOnProcess++;
+                    else if (status === 'on process' || status === 'in progress' || status === 'กำลังดำเนินการ') {
+                      countOnProcess++;
+                      const pUp = (typeIdx > -1 ? String(row[typeIdx] || '') : '').toUpperCase();
+                      const wUp = (workTypeIdx > -1 ? String(row[workTypeIdx] || '') : '').toUpperCase();
+                      const tailUp = String(row[68] || '').toUpperCase();
+                      const combo = `${pUp}-${wUp} ${tailUp}`;
+                      if (combo.includes('DISMANTLE')) onProcTypes.dismantle++;
+                      else if (pUp.includes('HAE') && wUp.includes('SMALL')) onProcTypes.haeSmallDc++;
+                      else if (pUp.includes('HAE') && wUp.includes('MBB')) onProcTypes.haeMbb++;
+                      else if (pUp.includes('TME') && (wUp.includes('IPRAN') || wUp.includes('IP-RAN'))) onProcTypes.tmeIpran++;
+                      else onProcTypes.other++;
+                    }
                     else if (status === 'cancel' || status === 'cancelled' || status === 'ยกเลิก') countCancel++;
                   }
                   
@@ -4010,6 +4022,7 @@
           });
           const dashState = {
             vals,
+            onProcTypes,
             savedAt: new Date().toISOString(),
             charts: {
               backlog: window.backlogChart ? window.backlogChart.data.datasets[0].data : [],
