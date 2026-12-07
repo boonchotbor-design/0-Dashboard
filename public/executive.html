@@ -437,7 +437,7 @@
   <div class="exec-card" style="margin-bottom:18px;">
     <div class="card-head">
       <h2>💵 4. Financial Details — Part 4 Breakdown</h2>
-      <div class="subtitle">ผลการตรวจรับจริง (Actual Acceptance) เทียบแผนงาน Action Plan AC#1 และ AC#2 (WK47 &amp; WK48)</div>
+      <div class="subtitle" id="execPart4Subtitle">ผลการตรวจรับจริง (Actual Acceptance) เทียบแผนงาน Action Plan AC#1 และ AC#2 (WK47 &amp; WK48)</div>
     </div>
     <div class="grid-4" style="margin-bottom:0;">
       <!-- Actual Acceptance -->
@@ -1190,9 +1190,15 @@ Telecom Rollout (HAE & TME)
       if (v.dtlAC22026) setTxt('execDtlAc22026', v.dtlAC22026);
       if (v.dtlAC2Total) setTxt('execDtlAc2Total', v.dtlAC2Total);
 
+      const prevWeekNum = currentWeekNum > 1 ? currentWeekNum - 1 : 52;
+      const prevAc1Lbl = v.lblAc1PrevWk ? (String(v.lblAc1PrevWk).includes('Plan') ? v.lblAc1PrevWk : `${v.lblAc1PrevWk} Plan`) : `WK${prevWeekNum} Plan`;
+      const prevAc2Lbl = v.lblAc2PrevWk ? (String(v.lblAc2PrevWk).includes('Plan') ? v.lblAc2PrevWk : `${v.lblAc2PrevWk} Plan`) : `WK${prevWeekNum} Plan`;
+      setTxt('execPart4Subtitle', `ผลการตรวจรับจริง (Actual Acceptance) เทียบแผนงาน Action Plan AC#1 และ AC#2 (WK${prevWeekNum} & WK${currentWeekNum})`);
+      setTxt('execLblAc1Prev', prevAc1Lbl);
       setTxt('execLblAc12325', `WK${currentWeekNum} Plan (2023-25)`);
       setTxt('execLblAc12026', `WK${currentWeekNum} Plan (2026)`);
       setTxt('execLblAc1Total', `WK${currentWeekNum} TOTAL`);
+      setTxt('execLblAc2Prev', prevAc2Lbl);
       setTxt('execLblAc22325', `WK${currentWeekNum} Plan (2023-25)`);
       setTxt('execLblAc22026', `WK${currentWeekNum} Plan (2026)`);
       setTxt('execLblAc2Total', `WK${currentWeekNum} TOTAL`);
