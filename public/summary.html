@@ -2575,6 +2575,7 @@
           let minAc1Aging = Infinity, maxAc1Aging = -Infinity;
           let minAc2Aging = Infinity, maxAc2Aging = -Infinity;
           let countCompleted = 0, countOnProcess = 0, countCancel = 0;
+          let onProcTypes = { haeMbb: 0, tmeIpran: 0, dismantle: 0, haeSmallDc: 0, other: 0 };
           let sumCompletedIncome = 0;
           let totalEstFinalIncome = 0;
           let countHae = 0, countTme = 0;
@@ -3259,7 +3260,7 @@
             minAc1Aging = Infinity; maxAc1Aging = -Infinity;
             minAc2Aging = Infinity; maxAc2Aging = -Infinity;
             countCompleted = 0; countOnProcess = 0; countCancel = 0;
-            let onProcTypes = { haeMbb: 0, tmeIpran: 0, dismantle: 0, haeSmallDc: 0, other: 0 };
+            onProcTypes = { haeMbb: 0, tmeIpran: 0, dismantle: 0, haeSmallDc: 0, other: 0 };
             countHae = 0; countTme = 0;
             totalEstFinalIncome = 0;
             s26Rows = []; s26HeaderRow = -1;
