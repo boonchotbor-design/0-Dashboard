@@ -3351,14 +3351,13 @@
                       }
                     }
                   }
-                  // AC#1 Aging
+                  // AC#1 Aging (exclude 0 from AVG/MIN so unstarted ON PROCESS sites don't skew real aging)
                   if (ac1AgingIdx > -1 && row[ac1AgingIdx] !== undefined && String(row[ac1AgingIdx]).trim() !== '') {
                     const val = Number(String(row[ac1AgingIdx]).replace(/[^0-9.-]/g, ''));
-                    if (!isNaN(val)) {
+                    if (!isNaN(val) && val > 0) {
                       sumAc1Aging += val;
                       countAc1Aging++;
-                      // Exclude 0 from MIN aging as per user feedback
-                      if (val > 0 && val < minAc1Aging) minAc1Aging = val;
+                      if (val < minAc1Aging) minAc1Aging = val;
                       if (val > maxAc1Aging) maxAc1Aging = val;
                     }
                   }
@@ -3373,14 +3372,13 @@
                       }
                     }
                   }
-                  // AC#2 Aging
+                  // AC#2 Aging (exclude 0 from AVG/MIN so unstarted ON PROCESS sites don't skew real aging)
                   if (ac2AgingIdx > -1 && row[ac2AgingIdx] !== undefined && String(row[ac2AgingIdx]).trim() !== '') {
                     const val = Number(String(row[ac2AgingIdx]).replace(/[^0-9.-]/g, ''));
-                    if (!isNaN(val)) {
+                    if (!isNaN(val) && val > 0) {
                       sumAc2Aging += val;
                       countAc2Aging++;
-                      // Exclude 0 from MIN aging
-                      if (val > 0 && val < minAc2Aging) minAc2Aging = val;
+                      if (val < minAc2Aging) minAc2Aging = val;
                       if (val > maxAc2Aging) maxAc2Aging = val;
                     }
                   }
