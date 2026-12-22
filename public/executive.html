@@ -594,13 +594,13 @@
           <tr>
             <td><strong>HAE Milestone</strong></td>
             <td><span class="tag-status tag-green" id="execHaeM1Val">4.00 วัน</span></td>
-            <td><span class="tag-status tag-blue" id="execHaeM2Val">7.95 วัน</span></td>
+            <td><span class="tag-status tag-blue" id="execHaeM2Val">9.00 วัน</span></td>
             <td>หน้างานคล่องตัวสูง</td>
           </tr>
           <tr>
             <td><strong>TME Milestone</strong></td>
             <td><span class="tag-status tag-green" id="execTmeM1Val">4.95 วัน</span></td>
-            <td><span class="tag-status tag-blue" id="execTmeM2Val">15.19 วัน</span></td>
+            <td><span class="tag-status tag-blue" id="execTmeM2Val">7.65 วัน</span></td>
             <td>หน้างานทำได้ตามเกณฑ์</td>
           </tr>
           <tr>
@@ -1266,15 +1266,19 @@ Telecom Rollout (HAE & TME)
 
       // 7. Milestone Aging
       if (v.execHaeM1) setTxt('execHaeM1Val', `${parseNum(v.execHaeM1).toFixed(2)} วัน`);
+      if (v.execHaeM2) setTxt('execHaeM2Val', `${parseNum(v.execHaeM2).toFixed(2)} วัน`);
       if (v.execTmeM1) setTxt('execTmeM1Val', `${parseNum(v.execTmeM1).toFixed(2)} วัน`);
+      if (v.execTmeM2) setTxt('execTmeM2Val', `${parseNum(v.execTmeM2).toFixed(2)} วัน`);
       if (v.milestoneWorkTypeBody && v.milestoneWorkTypeBody.includes('<tr') && !v.milestoneWorkTypeBody.includes('No data')) {
         const tmpMs = document.createElement('tbody');
         tmpMs.innerHTML = v.milestoneWorkTypeBody;
         const msRows = Array.from(tmpMs.querySelectorAll('tr')).filter(tr => tr.querySelectorAll('td').length >= 7);
         if (msRows.length) {
+          const h2Txt = v.execHaeM2 ? `${parseNum(v.execHaeM2).toFixed(2)} วัน` : (document.getElementById('execHaeM2Val')?.textContent || '9.00 วัน');
+          const t2Txt = v.execTmeM2 ? `${parseNum(v.execTmeM2).toFixed(2)} วัน` : (document.getElementById('execTmeM2Val')?.textContent || '7.65 วัน');
           const baseRows = [
-            `<tr><td><strong>HAE Milestone</strong></td><td><span class="tag-status tag-green" id="execHaeM1Val">${v.execHaeM1 ? parseNum(v.execHaeM1).toFixed(2) + ' วัน' : '-'}</span></td><td><span class="tag-status tag-blue" id="execHaeM2Val">-</span></td><td>หน้างานคล่องตัวสูง</td></tr>`,
-            `<tr><td><strong>TME Milestone</strong></td><td><span class="tag-status tag-green" id="execTmeM1Val">${v.execTmeM1 ? parseNum(v.execTmeM1).toFixed(2) + ' วัน' : '-'}</span></td><td><span class="tag-status tag-blue" id="execTmeM2Val">-</span></td><td>หน้างานทำได้ตามเกณฑ์</td></tr>`
+            `<tr><td><strong>HAE Milestone</strong></td><td><span class="tag-status tag-green" id="execHaeM1Val">${v.execHaeM1 ? parseNum(v.execHaeM1).toFixed(2) + ' วัน' : '-'}</span></td><td><span class="tag-status tag-blue" id="execHaeM2Val">${h2Txt}</span></td><td>หน้างานคล่องตัวสูง</td></tr>`,
+            `<tr><td><strong>TME Milestone</strong></td><td><span class="tag-status tag-green" id="execTmeM1Val">${v.execTmeM1 ? parseNum(v.execTmeM1).toFixed(2) + ' วัน' : '-'}</span></td><td><span class="tag-status tag-blue" id="execTmeM2Val">${t2Txt}</span></td><td>หน้างานทำได้ตามเกณฑ์</td></tr>`
           ];
           const wtRows = msRows.map(tr => {
             const tds = tr.querySelectorAll('td');

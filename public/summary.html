@@ -1278,6 +1278,7 @@
           <div style="display:flex;align-items:baseline;gap:10px;">
             <div class="big-num" style="color:#93c5fd;"><span id="execHaeM1">4.00</span><span class="unit">days</span>
             </div>
+            <span id="execHaeM2" style="display:none;">9.00</span>
             <span class="status-chip chip-green">✓ On Track</span>
           </div>
           <p id="execHaeM1Notes" style="font-size:.76rem;color:var(--text-muted);line-height:1.6;margin-top:8px;">
@@ -1288,6 +1289,7 @@
           <div style="display:flex;align-items:baseline;gap:10px;">
             <div class="big-num" style="color:#c4b5fd;"><span id="execTmeM1">4.95</span><span class="unit">days</span>
             </div>
+            <span id="execTmeM2" style="display:none;">7.65</span>
             <span class="status-chip chip-amber">⚠ Monitor</span>
           </div>
           <p id="execTmeM1Notes" style="font-size:.76rem;color:var(--text-muted);line-height:1.6;margin-top:8px;">
@@ -2478,8 +2480,8 @@
             const haeM1row = p2.find(r => /HAE/i.test(String(r[C])) && !/M2/i.test(String(r[C])));
             // TME M1: match any row with 'TME' but NOT 'M2' and NOT 'IPRAN'
             const tmeM1row = p2.find(r => /TME/i.test(String(r[C])) && !/M2/i.test(String(r[C])) && !/IPRAN/i.test(String(r[C])) && !/MBB/i.test(String(r[C])));
-            // M2 rows
-            const tmeM2MBBrow = p2.find(r => /TME/i.test(String(r[C])) && /M2/i.test(String(r[C])) && /MBB/i.test(String(r[C])));
+            // M2 rows (Note: Part 2 has 'TME M2' rows for TME-MBB and TME-IPRAN; match MBB for TME M2 summary)
+            const tmeM2MBBrow = p2.find(r => /TME/i.test(String(r[C])) && /M2/i.test(String(r[C])) && (/MBB/i.test(String(r[C])) || /MBB/i.test(String(r['Notes'] || '')) || /^TME M2$/i.test(String(r[C]).trim())));
             const haeM2row    = p2.find(r => /HAE/i.test(String(r[C])) && /M2/i.test(String(r[C])));
             // PE rows: match Adisak/Palagon with or without 'Average'
             const adisakAvg  = p2.find(r => /adisak/i.test(String(r[C])) && !/HAE/i.test(String(r[C])) && !/TME/i.test(String(r[C])));
@@ -2498,6 +2500,16 @@
               if (execHae) execHae.textContent = hM1;
               const execTme = document.getElementById('execTmeM1');
               if (execTme) execTme.textContent = tM1;
+            }
+            if (haeM2row) {
+              const elH2 = document.getElementById('execHaeM2');
+              const vH2 = Number(String(haeM2row[M1] || '').replace(/[^0-9.-]/g, ''));
+              if (elH2 && !isNaN(vH2) && vH2 > 0) elH2.textContent = vH2.toFixed(2);
+            }
+            if (tmeM2MBBrow) {
+              const elT2 = document.getElementById('execTmeM2');
+              const vT2 = Number(String(tmeM2MBBrow[M1] || '').replace(/[^0-9.-]/g, ''));
+              if (elT2 && !isNaN(vT2) && vT2 > 0) elT2.textContent = vT2.toFixed(2);
             }
 
 
@@ -3443,7 +3455,7 @@
                       workTypeStats[wt].count++;
                       if (ms1AgingIdx > -1 && row[ms1AgingIdx] !== undefined && String(row[ms1AgingIdx]).trim() !== '') {
                         const val = Number(String(row[ms1AgingIdx]).replace(/[^0-9.-]/g, ''));
-                        if (!isNaN(val)) {
+                        if (!isNaN(val) && val > 0) {
                           workTypeStats[wt].m1Sum += val;
                           workTypeStats[wt].m1Count++;
                           if (val < workTypeStats[wt].m1Min) workTypeStats[wt].m1Min = val;
@@ -3452,7 +3464,7 @@
                       }
                       if (ms2AgingIdx > -1 && row[ms2AgingIdx] !== undefined && String(row[ms2AgingIdx]).trim() !== '') {
                         const val = Number(String(row[ms2AgingIdx]).replace(/[^0-9.-]/g, ''));
-                        if (!isNaN(val)) {
+                        if (!isNaN(val) && val > 0) {
                           workTypeStats[wt].m2Sum += val;
                           workTypeStats[wt].m2Count++;
                           if (val < workTypeStats[wt].m2Min) workTypeStats[wt].m2Min = val;
@@ -4012,7 +4024,7 @@
             'blWkLabel', 'blWk1Label', 'blWk2Label', 'blWk1Val', 'blWk2Val', 'blDiff',
             'rawAc1Amt', 'rawAc1Aging', 'rawAc1AgingMin', 'rawAc1AgingMax',
             'rawAc2Amt', 'rawAc2Aging', 'rawAc2AgingMin', 'rawAc2AgingMax',
-            'execHaeM1', 'execHaeM1Notes', 'execTmeM1', 'execTmeM1Notes',
+            'execHaeM1', 'execHaeM2', 'execHaeM1Notes', 'execTmeM1', 'execTmeM2', 'execTmeM1Notes',
             'qcInspected', 'qcPassRate', 'qcDefectNotes', 'qcImprovementNotes',
             'executionParadoxNotes', 'workTypeNotes',
             'sumQcDone', 'sumQcLate', 'sumQcPend', 'sumQcOver',
@@ -4448,7 +4460,7 @@
           'sumPatDoneTrue', 'sumPatLateTrue', 'sumPatPendTrue', 'sumPatOverTrue',
           'slaSmartQcBodyTrue', 'slaPatSubconBodyTrue', 'slaReworkBodyTrue',
           'peOwnerBody', 'wrCompletedIncome',
-          'execHaeM1', 'execTmeM1', 'blWkLabel', 'blWk1Label', 'blWk2Label', 'blWk1Val', 'blWk2Val', 'blDiff',
+          'execHaeM1', 'execHaeM2', 'execTmeM1', 'execTmeM2', 'blWkLabel', 'blWk1Label', 'blWk2Label', 'blWk1Val', 'blWk2Val', 'blDiff',
           'ehsZeroAccident', 'ehsHighRisk',
           'conclusionAction', 'conclusionAssignee', 'conclusionDeadline',
           'legendCompleted', 'legendOnProcess', 'legendRemaining',
